@@ -46,6 +46,8 @@ class SizeInfo(BaseModel):
     loc: int = Field(ge=0)
     java_files: int = Field(ge=0)
     est_output_tokens: int = Field(ge=0)
+    prompt_tokens: dict[str, int] | None = None
+    """Measured tokens in the single-shot prompt, by tokenizer (scripts/count_prompt_tokens.py)."""
 
 
 class Baseline(BaseModel):
@@ -63,7 +65,9 @@ class Oracle(BaseModel):
             "build",
             "tests_pass",
             "test_files_unchanged",
+            "test_config_unchanged",
             "test_count_non_decreasing",
+            "executed_tests_superset",
             "class_major_version",
             "coverage_guard",
         ]

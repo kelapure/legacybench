@@ -1,0 +1,61 @@
+# Run plan: what each budget line runs and under which caps (docs/00 section 12, D2).
+# scripts/preflight_cost.py turns it into expected and strict dollar bounds and applies
+# the launch rule. Values are the current draft registration (PREREG sections 2, 3 and
+# 6; docs/02); decisions D1 to D7 in docs/00 section 12 change them before the freeze.
+version: pilot-v0
+budget_usd: 200
+allocations_usd:            # docs/01 budget table
+  probe: 25
+  single_shot: 55
+  agentic: 55
+  breadth: 35
+  reserve: 30
+
+lines:
+  probe:
+    kind: probe
+    lengths: [2000, 8000, 20000, 60000]   # PREREG section 3
+    tokens_per_function: 14               # legacybench/probe/ceiling.py estimate
+    prompt_tokens: 200
+    retries: 1                            # at most one retry per length
+    models:
+      anthropic/claude-opus-5-5: {max_tokens: 128000}
+      google/gemini-4-argon: {max_tokens: 1048576}
+      openai/gpt-6.1-sol: {max_tokens: 128000}
+      openai/gpt-6-astra: {max_tokens: 128000}
+
+  single_shot:
+    kind: single_shot
+    strata: [S, M, L]
+    instruction_tokens: 600
+    # Until D2 sets explicit values, what each model would get by default (F2): Inspect
+    # sends Claude 32,000 + 16,000 at high effort; Google and OpenAI get the vendor default.
+    models:
+      anthropic/claude-opus-5-5: {max_tokens: 48000}
+      google/gemini-4-argon: {max_tokens: 65536}
+      openai/gpt-6.1-sol: {max_tokens: 128000}
+      openai/gpt-6-astra: {max_tokens: 128000}
+
+  # expected_usd: midpoint of docs/00 section 9's per-task estimate ($0.50 to $1.50 on
+  # $2/$10 models, $2 to $5 on Fable 5.1), with Opus at 40% of Fable's price and Astra
+  # priced like Fable; replaced by the P4 dry-run measurement.
+  # call_input_tokens: assumed size of the one call that can pass the cap (strict
+  # bound); replaced by the largest call the P4 dry run records.
+  agentic:
+    kind: agentic
+    strata: [S, M, L]
+    call_input_tokens: 200000
+    models:
+      anthropic/claude-opus-5-5: {cost_cap_usd: 2.0, expected_usd: 1.40, call_max_tokens: 48000}
+      google/gemini-4-argon: {cost_cap_usd: 1.5, expected_usd: 1.00, call_max_tokens: 65536}
+      openai/gpt-6.1-sol: {cost_cap_usd: 1.5, expected_usd: 1.00, call_max_tokens: 128000}
+      openai/gpt-6-astra: {cost_cap_usd: 1.5, expected_usd: 3.50, call_max_tokens: 128000}
+
+  breadth:
+    kind: agentic
+    strata: [B]
+    call_input_tokens: 200000
+    models:
+      anthropic/claude-opus-5-5: {cost_cap_usd: 2.0, expected_usd: 1.40, call_max_tokens: 48000}
+      google/gemini-4-argon: {cost_cap_usd: 1.5, expected_usd: 1.00, call_max_tokens: 65536}
+      openai/gpt-6.1-sol: {cost_cap_usd: 1.5, expected_usd: 1.00, call_max_tokens: 128000}

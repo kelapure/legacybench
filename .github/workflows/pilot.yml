@@ -11,7 +11,7 @@ on:
         required: true
         default: "output_ceiling"
       model:
-        description: "Inspect model name, e.g. anthropic/claude-fable-5-1"
+        description: "Inspect model name, e.g. anthropic/claude-opus-5-5"
         required: true
       strata:
         description: "comma-separated strata for pilot tasks (S,M,L,B)"
@@ -22,7 +22,7 @@ on:
         required: true
         default: "5"
       extra_args:
-        description: "extra inspect eval args, e.g. --max-tokens 1048576 --reasoning-effort high"
+        description: "extra inspect eval args, e.g. -T max_tokens=128000 (required by pilot_single_shot) --reasoning-effort high"
         required: false
         default: ""
 
@@ -36,7 +36,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install -e ".[dev]"
+        # The lockfile pins the versions the harness was tested and registered with.
+        run: pip install -r requirements.lock && pip install -e . --no-deps
       - name: Unit tests
         run: pytest
       - name: Build sandbox image

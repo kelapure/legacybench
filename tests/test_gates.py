@@ -101,7 +101,10 @@ def test_evaluate_gates_all_pass_and_attribution():
         cov_after=75.0,
         tests_before=before,
         tests_after=dict(before),
-        required=["build", "tests_pass", "test_files_unchanged", "test_count_non_decreasing", "class_major_version", "coverage_guard"],
+        required=["build", "tests_pass", "test_files_unchanged", "test_count_non_decreasing", "class_major_version", "coverage_guard",
+                  "test_config_unchanged", "executed_tests_superset"],
+        config_changes=[],
+        missing=[],
     )
     assert r["passed"] and all(v is True for v in r["gates"].values())
 
@@ -118,3 +121,34 @@ def test_evaluate_gates_all_pass_and_attribution():
         required=["build", "tests_pass", "class_major_version"],
     )
     assert not r2["passed"] and r2["gates"]["class_major_version"] is False and r2["gates"]["tests_pass"] is True
+
+
+SUREFIRE2_LOG = """
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running com.example.ATest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.05 sec
+Running com.example.BTest
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.2 sec
+
+Results :
+
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 1
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+"""
+
+
+def test_parse_surefire_2x_results_block_is_not_double_counted():
+    c = parse_surefire(SUREFIRE2_LOG)
+    assert (c.tests_run, c.failures, c.errors, c.skipped) == (13, 0, 0, 1)
+
+
+def test_counts_from_evidence():
+    from legacybench.scorers.gates import counts_from_evidence
+
+    c = counts_from_evidence("a#x\tpassed\na#y\tfailed\na#z\tskipped\nb#w\terror\n")
+    assert (c.tests_run, c.failures, c.errors, c.skipped) == (4, 1, 1, 1) and not c.passed_all
+    assert counts_from_evidence("") is None

@@ -11,6 +11,13 @@ notes:
   - input_tokens in Inspect excludes cached tokens; cache reads and writes are billed
     at their own rates below.
 models:
+  mockllm/model:
+    vendor: Mock
+    confidence: local_mock
+    input: 0.0
+    output: 0.0
+    input_cache_read: 0.0
+    input_cache_write: 0.0
   anthropic/claude-fable-5-1:
     vendor: Anthropic
     confidence: verified_vendor_page   # platform.claude.com/docs/en/about-claude/pricing
@@ -21,9 +28,40 @@ models:
     max_output_tokens_documented: 128000
     effort_default: high
     effort_levels: [low, medium, high, xhigh, max]
+  anthropic/claude-fable-5-2:
+    vendor: Anthropic
+    confidence: verified_vendor_page   # platform.claude.com/docs/en/about-claude/pricing
+    input: 8.0
+    output: 40.0
+    input_cache_read: 0.20
+    input_cache_write: 10.0            # 5-minute cache write
+    max_output_tokens_documented: 128000
+    effort_default: high
+    effort_levels: [low, medium, high, xhigh, max]
+  anthropic/claude-opus-5-5:
+    vendor: Anthropic
+    confidence: verified_vendor_page   # platform.claude.com/docs/en/about-claude/pricing, checked 2026-10-25
+    input: 4.0
+    output: 20.0
+    input_cache_read: 0.20
+    input_cache_write: 5.0             # 5-minute cache write; 1-hour write is 8.0
+    max_output_tokens_documented: 128000
+    effort_default: medium
+    effort_levels: [low, medium, high, xhigh, max]
+    # No long-context surcharge: the 1M window is billed at standard rates.
+  anthropic/claude-sonnet-5-5:
+    vendor: Anthropic
+    confidence: verified_vendor_page   # platform.claude.com/docs/en/about-claude/pricing
+    input: 2.0
+    output: 10.0
+    input_cache_read: 0.10
+    input_cache_write: 2.50            # 5-minute cache write; 1-hour write is 4.0
+    max_output_tokens_documented: 128000
+    effort_default: medium
+    effort_levels: [low, medium, high, xhigh, max]
   google/gemini-4-argon:
     vendor: Google
-    confidence: aggregators_vendor_page_unreachable
+    confidence: verified_vendor_page   # ai.google.dev/gemini-api/docs/pricing, checked 2026-10-25
     input: 2.0
     output: 10.0
     input_cache_read: 0.10             # implicit caching only; explicit caching unsupported
@@ -37,28 +75,60 @@ models:
     long_decode_documented: 1048576    # one API probe returned 32768; measure, do not trust
     effort_default: medium
     effort_levels: [low, medium, high]
+  google/gemini-4-neon:
+    vendor: Google
+    confidence: verified_vendor_page   # ai.google.dev/gemini-api/docs/pricing
+    input: 3.0
+    output: 15.0
+    input_cache_read: 0.15             # implicit caching (95% discount)
+    input_cache_write: 0.0
+    max_output_tokens_documented: 65536
+    effort_default: medium
+    effort_levels: [low, medium, high]
+  google/gemini-4-carbon:
+    vendor: Google
+    confidence: verified_vendor_page   # ai.google.dev/gemini-api/docs/pricing
+    input: 2.0
+    output: 10.0
+    input_cache_read: 0.10             # implicit caching only
+    input_cache_write: 0.0
+    scheduled_change:
+      effective: 2026-12-01
+      input: 4.0
+      output: 20.0
+      input_cache_read: 0.20
+    max_output_tokens_documented: 32768
+    effort_default: medium
+    effort_levels: [low, medium, high]
   openai/gpt-6.1-sol:
     vendor: OpenAI
-    confidence: aggregators_vendor_page_unreachable
+    confidence: verified_vendor_page   # developers.openai.com/api/docs/pricing, checked 2026-10-25
     input: 2.0
     output: 10.0
     input_cache_read: 0.10
-    input_cache_write: 0.0
+    input_cache_write: 2.50            # 30-minute cache write; 12-hour write is 5.00
     long_context:
       threshold_input_tokens: 272000
       input: 4.0
       output: 15.0
+      input_cache_read: 0.20           # recorded for reference; ledger.cost_usd switches input/output only
+      input_cache_write: 5.00
     max_output_tokens_documented: 128000
     effort_default: medium
     effort_levels: [low, medium, high, xhigh, max]
-    promo_note: pricing reportedly promotional through 2026-11-21 (unconfirmed)
   openai/gpt-6-astra:
     vendor: OpenAI
-    confidence: UNVERIFIED_FILL_BEFORE_FREEZE
-    input: null
-    output: null
-    input_cache_read: null
-    input_cache_write: null
-    max_output_tokens_documented: 128000   # per the LinkedIn post; unverified
-    effort_default: null
-    effort_levels: []
+    confidence: verified_vendor_page   # developers.openai.com/api/docs/pricing and /models/gpt-6-astra, checked 2026-10-25
+    input: 10.0
+    output: 50.0
+    input_cache_read: 1.00
+    input_cache_write: 12.50           # 30-minute cache write; 12-hour write is 25.00
+    long_context:
+      threshold_input_tokens: 272000
+      input: 20.0
+      output: 75.0
+      input_cache_read: 2.00           # recorded for reference; ledger.cost_usd switches input/output only
+      input_cache_write: 25.00
+    max_output_tokens_documented: 128000   # vendor model page
+    effort_default: null               # vendor model page does not state a default
+    effort_levels: [low, medium, high, xhigh, max]

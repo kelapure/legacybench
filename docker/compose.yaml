@@ -7,3 +7,13 @@ services:
     cpus: 2.0
     mem_limit: 6g
     pids_limit: 1024
+  # Clean-room grader: same image, its own pristine Maven cache, never touched by the
+  # agent. The scorer copies the submission in and runs the gates here (grading.py).
+  grader:
+    image: legacybench/java-migration:pilot-v0
+    init: true
+    command: tail -f /dev/null
+    network_mode: none
+    cpus: 2.0
+    mem_limit: 6g
+    pids_limit: 1024

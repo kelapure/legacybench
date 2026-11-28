@@ -3,9 +3,12 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-logs/
 reports/
 docker/repos/
+docker/evidence.py
+site/
 .env
+.env.*
 .venv/
 .pytest_cache/
+.DS_Store

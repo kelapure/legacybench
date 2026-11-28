@@ -47,9 +47,13 @@ change on 2026-12-01.
 ## 2. Build and verify the sandbox image
 
 ```bash
-bash scripts/build_image.sh tasks/pilot.yaml      # clones 16 repos at pinned commits, builds image (20 to 60 min)
-python scripts/verify_image.py tasks/pilot.yaml   # every repo must pass its tests on JDK 8 inside the image
+bash scripts/build_image.sh tasks/pilot.yaml                  # clones 16 repos at pinned commits, builds image (20 to 60 min)
+python scripts/verify_image.py tasks/pilot.yaml --repeats 3   # every repo must pass its JDK 8 tests offline, 3 of 3 runs
 ```
+
+`verify_image.py` re-runs each repo's tests in a fresh container with no network. The
+build-time logs are not enough: `docker build` has network access, so a test that
+downloads at run time passes there and fails in the sandbox.
 
 If a repo fails verification, remove it from `tasks/pilot.yaml` and note the removal
 as a deviation in `prereg/PREREG.md` before freezing.
@@ -63,8 +67,12 @@ inspect eval legacybench/tasks.py@pilot_agentic --model google/gemini-4-argon \
 inspect view   # open the trajectory, confirm the agent could run mvn and the scorer produced per-gate results
 ```
 
-Then one single-shot sample the same way with `pilot_single_shot`. These two samples are
-not part of the pilot; they confirm the plumbing. Expect to spend under $3.
+Then one single-shot sample the same way with `pilot_single_shot`, which also needs
+`-T max_tokens=N`: the single-shot task refuses to run at a provider or Inspect default.
+These two samples are not part of the pilot; they confirm the plumbing. Expect to spend
+under $3. Every submission is graded in a separate clean container (the `grader` service
+in `docker/compose.yaml`) and saved under `logs/submissions/` for re-scoring with
+`scripts/rescore.py`.
 
 ## 4. Freeze the pre-registration
 
@@ -85,7 +93,7 @@ finding, not a failure.
 
 ```bash
 inspect eval legacybench/probe/ceiling.py --model google/gemini-4-argon      --max-tokens 1048576 --reasoning-effort high --cost-limit 12
-inspect eval legacybench/probe/ceiling.py --model anthropic/claude-fable-5-1 --max-tokens 128000  --reasoning-effort high --cost-limit 8
+inspect eval legacybench/probe/ceiling.py --model anthropic/claude-opus-5-5  --max-tokens 128000  --reasoning-effort high --cost-limit 3
 inspect eval legacybench/probe/ceiling.py --model openai/gpt-6.1-sol         --max-tokens 128000  --reasoning-effort high --cost-limit 3
 inspect eval legacybench/probe/ceiling.py --model openai/gpt-6-astra         --max-tokens 128000  --reasoning-effort high --cost-limit 3
 ```
@@ -96,17 +104,19 @@ A near-1M decode can take an hour. Run the Argon probe when you can leave the ma
 
 Single-shot first (cheaper, no sandbox work by the model), then agentic. One model per
 command, interleave models across the day so time-of-day latency is not confounded
-with model.
+with model. Run `python scripts/preflight_cost.py --line <line>` before each command;
+it exits 1 when the launch rule in docs/00 section 12 (D2) fails. `MAX` below stands for
+the model's registered single-shot output cap from the D2 rule.
 
 ```bash
 # single-shot, strata S,M,L
-inspect eval legacybench/tasks.py@pilot_single_shot --model anthropic/claude-fable-5-1 -T strata=S,M,L --cost-limit 9   --reasoning-effort high
-inspect eval legacybench/tasks.py@pilot_single_shot --model google/gemini-4-argon      -T strata=S,M,L --cost-limit 2   --reasoning-effort high
-inspect eval legacybench/tasks.py@pilot_single_shot --model openai/gpt-6.1-sol         -T strata=S,M,L --cost-limit 2   --reasoning-effort high
-inspect eval legacybench/tasks.py@pilot_single_shot --model openai/gpt-6-astra         -T strata=S,M,L --cost-limit 2   --reasoning-effort high
+inspect eval legacybench/tasks.py@pilot_single_shot --model anthropic/claude-opus-5-5  -T strata=S,M,L -T max_tokens=MAX --cost-limit 4   --reasoning-effort high
+inspect eval legacybench/tasks.py@pilot_single_shot --model google/gemini-4-argon      -T strata=S,M,L -T max_tokens=MAX --cost-limit 2   --reasoning-effort high
+inspect eval legacybench/tasks.py@pilot_single_shot --model openai/gpt-6.1-sol         -T strata=S,M,L -T max_tokens=MAX --cost-limit 2   --reasoning-effort high
+inspect eval legacybench/tasks.py@pilot_single_shot --model openai/gpt-6-astra         -T strata=S,M,L -T max_tokens=MAX --cost-limit 2   --reasoning-effort high
 
 # agentic, strata S,M,L for all four; breadth B for three
-inspect eval legacybench/tasks.py@pilot_agentic --model anthropic/claude-fable-5-1 -T strata=S,M,L   --cost-limit 5   --reasoning-effort high --max-samples 2
+inspect eval legacybench/tasks.py@pilot_agentic --model anthropic/claude-opus-5-5  -T strata=S,M,L,B --cost-limit 2   --reasoning-effort high --max-samples 2
 inspect eval legacybench/tasks.py@pilot_agentic --model google/gemini-4-argon      -T strata=S,M,L,B --cost-limit 1.5 --reasoning-effort high --max-samples 4
 inspect eval legacybench/tasks.py@pilot_agentic --model openai/gpt-6.1-sol         -T strata=S,M,L,B --cost-limit 1.5 --reasoning-effort high --max-samples 4
 inspect eval legacybench/tasks.py@pilot_agentic --model openai/gpt-6-astra         -T strata=S,M,L   --cost-limit 1.5 --reasoning-effort high --max-samples 2

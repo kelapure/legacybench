@@ -10,19 +10,21 @@ from __future__ import annotations
 from inspect_ai.solver import Solver, basic_agent, system_message
 from inspect_ai.tool import bash, text_editor
 
+# Placeholders are sample metadata keys (tasks._sample); Inspect's system_message fills them
+# and leaves unknown names as written, so tests/test_prompts.py renders this for every task.
 SYSTEM = """\
-You are migrating the Java {source} Maven project at /workspace/repo to Java {target}.
-JDK {source} is at $JAVA{source}_HOME and JDK {target} at $JAVA{target}_HOME; Maven is on PATH and works offline (-o).
+You are migrating the Java {source_java} Maven project at /workspace/repo to Java {target_java}.
+JDK {source_java} is at $JAVA{source_java}_HOME and JDK {target_java} at $JAVA{target_java}_HOME; Maven is on PATH and works offline (-o).
 
 Success is judged mechanically after you submit:
-1. `mvn compile` succeeds on JDK {target}.
-2. `mvn test` succeeds on JDK {target}: all existing tests pass.
+1. `mvn compile` succeeds on JDK {target_java}.
+2. `mvn test` succeeds on JDK {target_java}: all existing tests pass.
 3. Files under src/test are byte-for-byte unchanged. Do not edit, delete, or add tests.
-4. The number of tests run is not lower than before ({tests_run}).
-5. Compiled classes target JDK {target}.
+4. The number of tests run is not lower than before ({baseline_tests_run}).
+5. Compiled classes target JDK {target_java}.
 6. Line coverage does not fall more than 5% relative to the original.
 
-Work in the sandbox with the tools. When the build and tests pass on JDK {target}, call submit().
+Work in the sandbox with the tools. When the build and tests pass on JDK {target_java}, call submit().
 If you cannot finish, submit anyway with a one-line note of what is left; partial work is scored as it stands.
 """
 
