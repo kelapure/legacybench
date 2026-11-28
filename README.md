@@ -7,6 +7,10 @@ best for modernization. It measures each model's real output ceiling, validates 
 harness end to end, and produces the cost, time and variance numbers that a funded
 study needs for its power analysis.
 
+## Full report
+
+The published benchmark report and appendix live at [rohitkelapure.com/legacybench](https://www.rohitkelapure.com/legacybench/index.html). The [appendix](https://www.rohitkelapure.com/legacybench/appendix.html) contains run logs, blind reviews, and Docker scripts. The site is the single source for the report; this repo holds only the harness and pilot code.
+
 ## What is here
 
 | Path | What it is |
