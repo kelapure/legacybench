@@ -6,8 +6,10 @@ is the registered text; this document explains the choices.
 ## Why a pilot and not a benchmark
 
 A frontier agentic repository task costs roughly $2 to $5 on Claude Fable 5.1 and
-$0.50 to $1.50 on the $2 / $10 models. Two hundred dollars is about 150 to 200
-trajectories across four models at one run per task. At 50 tasks per model and k = 1,
+$0.50 to $1.50 on the $2 / $10 models. Fable 5.1 was the design brief's Anthropic
+model. The pilot uses Claude Opus 5.5 instead, at 40% of Fable's per-token price,
+because Fable requires 30-day data retention and the pilot's account does not have it.
+Two hundred dollars is about 150 to 200 trajectories across four models at one run per task. At 50 tasks per model and k = 1,
 the minimum detectable difference between two models is 25 to 30 percentage points.
 Anything smaller is noise. So the pilot's job is to produce four things that are
 true at this scale:
@@ -69,14 +71,16 @@ and a file editor, running as a non-root user in a sandbox with no network, JDK 
 |---|---|---|
 | Output-ceiling probe | 4 lengths x 4 models, one retry rule | ~$25 |
 | Single-shot arm | 6 tasks x 4 models | ~$55 |
-| Agentic arm | 6 tasks x 4 models, caps $5 Fable / $1.50 others | ~$55 |
-| Breadth sample | 10 tasks x 3 models (no Astra), agentic | ~$35 |
+| Agentic arm | 6 tasks x 4 models, caps $2 Opus / $1.50 others | ~$55 |
+| Breadth sample | 10 tasks x 3 models (Opus, Argon, Sol; no Astra), agentic | ~$35 |
 | Reserve | retries, harness mistakes | ~$30 |
 | Total | | ~$200 |
 
 Compute is free: a public repository's GitHub Actions runners (4 vCPU, 16 GB, Docker,
-six-hour jobs) or a laptop. Prices are frozen in `legacybench/prices.yaml`; the Astra
-entry is blank and the ledger refuses to run a model without a complete entry.
+six-hour jobs) or a laptop. Prices are frozen in `legacybench/prices.yaml`, and the
+ledger refuses to run a model without a complete entry. The estimates in this table
+were computed with Claude Fable 5.1 as the Anthropic model. Opus 5.5 replaced it at
+40% of Fable's per-token price, so the Anthropic rows are now upper bounds.
 
 ## Order of operations
 

@@ -8,9 +8,13 @@ that handicap is the measurement.
 
 from __future__ import annotations
 
+import fnmatch
+import os
 import posixpath
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Iterable
 
 from inspect_ai.model import ChatMessageUser
 from inspect_ai.solver import Generate, Solver, TaskState, solver
@@ -71,6 +75,12 @@ def parse_multi_file(text: str) -> ParsedResponse:
             continue
         if FILE_END.match(line):
             if cur != "\0reject":
+                if (
+                    len(buf) >= 2
+                    and re.match(r"^```[a-zA-Z0-9_-]*\s*$", buf[0])
+                    and re.match(r"^```\s*$", buf[-1])
+                ):
+                    buf = buf[1:-1]
                 out.files[cur] = "\n".join(buf) + ("\n" if buf else "")
             cur = None
             buf = []
@@ -110,40 +120,83 @@ INSTRUCTIONS_CHANGED = INSTRUCTIONS_ALL.replace(
 )
 
 
+def render_snapshot(files: Iterable[tuple[str, str]], max_chars: int = MAX_SNAPSHOT_CHARS) -> tuple[str, int]:
+    """Concatenate (path, content) pairs in the multi-file format, stopping after the
+    file that takes the total past max_chars. Returns (snapshot, chars).
+
+    Pure function shared with scripts/count_prompt_tokens.py, so the measured prompt
+    sizes are the sizes the models see.
+    """
+    parts: list[str] = []
+    total = 0
+    for rel, content in files:
+        parts.append(f"=== FILE: {rel} ===\n{content.rstrip()}\n=== END FILE ===\n")
+        total += len(content)
+        if total > max_chars:
+            break
+    return "".join(parts), total
+
+
+def render_instructions(meta: dict, emit_all_files: bool = True) -> str:
+    return (INSTRUCTIONS_ALL if emit_all_files else INSTRUCTIONS_CHANGED).format(
+        source=meta.get("source_java", 8),
+        target=meta.get("target_java", 17),
+        tests_run=meta.get("baseline_tests_run", "unknown"),
+        major=44 + int(meta.get("target_java", 17)),
+    )
+
+
+def build_prompt(meta: dict, snapshot: str, emit_all_files: bool = True) -> str:
+    return render_instructions(meta, emit_all_files) + "\nHere is the repository:\n\n" + snapshot
+
+
+def list_snapshot_paths(root: str | Path) -> list[str]:
+    """Host-side twin of the sandbox `find` in _snapshot_repo: same patterns, same
+    top-level exclusions, byte-order sort."""
+    root = Path(root)
+    out = []
+    for dirpath, dirnames, filenames in os.walk(root):
+        rel_dir = Path(dirpath).relative_to(root).as_posix()
+        if rel_dir == "." and (".git" in dirnames or "target" in dirnames):
+            dirnames[:] = [d for d in dirnames if d not in (".git", "target")]
+        for name in filenames:
+            full = Path(dirpath) / name
+            if full.is_symlink() or not full.is_file():
+                continue
+            if any(fnmatch.fnmatchcase(name, pat) for pat in INCLUDE_PATTERNS):
+                out.append(name if rel_dir == "." else f"{rel_dir}/{name}")
+    return sorted(out)
+
+
 async def _snapshot_repo() -> tuple[str, int, int]:
     """Return a concatenated snapshot of the repository from the sandbox."""
     find = " -o ".join(f"-name '{p}'" for p in INCLUDE_PATTERNS)
     cmd = f"cd {REPO_ROOT} && find . -type f \\( {find} \\) -not -path './target/*' -not -path './.git/*' | sort"
     res = await sandbox().exec(["bash", "-lc", cmd], timeout=120)
     paths = [p.strip()[2:] for p in res.stdout.splitlines() if p.strip()]
-    parts: list[str] = []
-    total = 0
-    for rel in paths:
-        content = await sandbox().read_file(f"{REPO_ROOT}/{rel}")
-        parts.append(f"=== FILE: {rel} ===\n{content.rstrip()}\n=== END FILE ===\n")
-        total += len(content)
-        if total > MAX_SNAPSHOT_CHARS:
-            break
-    return "".join(parts), len(paths), total
+    files = [(rel, await sandbox().read_file(f"{REPO_ROOT}/{rel}")) for rel in paths]
+    snapshot, total = render_snapshot(files)
+    return snapshot, len(paths), total
 
 
 @solver
-def single_shot(emit_all_files: bool = True) -> Solver:
+def single_shot(emit_all_files: bool = True, max_tokens: int | None = None) -> Solver:
+    # The output cap is the arm's independent variable, so it is never left to a
+    # default: Inspect's Claude default at high effort is 48,000 tokens including
+    # thinking, and Google's is the vendor's (docs/00 section 12, F2 and D2).
+    if not max_tokens or max_tokens <= 0:
+        raise ValueError(
+            "single_shot needs an explicit max_tokens (pass -T max_tokens=N with the "
+            "registered per-model value); refusing to run at a provider or Inspect default"
+        )
+
     async def solve(state: TaskState, generate: Generate) -> TaskState:
         meta = state.metadata
-        instr = (INSTRUCTIONS_ALL if emit_all_files else INSTRUCTIONS_CHANGED).format(
-            source=meta.get("source_java", 8),
-            target=meta.get("target_java", 17),
-            tests_run=meta.get("baseline_tests_run", "unknown"),
-            major=44 + int(meta.get("target_java", 17)),
-        )
         snapshot, n_files, n_chars = await _snapshot_repo()
         state.store.set("single_shot.snapshot_files", n_files)
         state.store.set("single_shot.snapshot_chars", n_chars)
-        state.messages = [
-            ChatMessageUser(content=instr + "\nHere is the repository:\n\n" + snapshot)
-        ]
-        state = await generate(state)
+        state.messages = [ChatMessageUser(content=build_prompt(meta, snapshot, emit_all_files))]
+        state = await generate(state, max_tokens=max_tokens)
 
         parsed = parse_multi_file(state.output.completion or "")
         written = 0
@@ -161,6 +214,7 @@ def single_shot(emit_all_files: bool = True) -> Solver:
         state.store.set("single_shot.output_tokens", getattr(usage, "output_tokens", None) if usage else None)
         state.store.set("single_shot.reasoning_tokens", getattr(usage, "reasoning_tokens", None) if usage else None)
         state.store.set("single_shot.emit_all_files", emit_all_files)
+        state.store.set("single_shot.max_tokens", max_tokens)
         return state
 
     return solve

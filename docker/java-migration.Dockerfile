@@ -22,24 +22,34 @@ ENV MAVEN_OPTS="-Dmaven.repo.local=/opt/m2"
 
 # Inspect's text_editor tool needs inspect-tool-support inside the sandbox
 # (bash does not). Installed system-wide so the non-root agent user can use it.
+# `post-install` would add Playwright and Chromium for the web-browser tool, which the
+# pilot does not use; --no-web-browser keeps them out of the image.
 ENV PATH="$PATH:/opt/inspect/bin"
 RUN PIPX_HOME=/opt/inspect/pipx PIPX_BIN_DIR=/opt/inspect/bin PIPX_VENV_DIR=/opt/inspect/pipx/venvs \
-      pipx install inspect-tool-support && chmod -R 755 /opt/inspect && inspect-tool-support post-install
+      pipx install inspect-tool-support==1.2.0 && chmod -R 755 /opt/inspect && inspect-tool-support post-install --no-web-browser
 
 RUN useradd -m -s /bin/bash agent && mkdir -p /workspace /opt/m2 /opt/baselines && chown agent:agent /workspace /opt/m2
 
 # Reference copies of the task repositories, read-only to the agent.
 COPY repos/ /opt/repos/
 
+# One evidence extractor for the baseline below and for the grader (legacybench/scorers/evidence.py,
+# copied here by scripts/build_image.sh).
+COPY evidence.py /opt/legacybench/evidence.py
+
 # Warm the offline Maven cache. `dependency:go-offline` misses Surefire's per-framework
 # provider jars and the JaCoCo agent, which Maven resolves lazily at test time, so each
-# repo's tests are run once on JDK 8 with JaCoCo. That also records the baseline test
-# log in /opt/baselines/<id>.log (used by scripts/verify_image.py). Per-repo failures
-# are tolerated here and surfaced by verify_image.py; a repo that does not pass on JDK 8
-# must be dropped from the manifest before pre-registration.
+# repo's tests are run once on JDK 8 with JaCoCo. That also records the baseline in
+# /opt/baselines/<id>.log (the Maven log), <id>.tests.txt (every test case and its
+# status, from Surefire's XML reports) and <id>.cov.json (JaCoCo line coverage), which
+# the grader compares submissions against. Per-repo failures are tolerated here and
+# surfaced by scripts/verify_image.py; a repo that does not pass on JDK 8 must be
+# dropped from the manifest before pre-registration.
 RUN set -e; for d in /opt/repos/*/; do id="$(basename "$d")"; \
       ( cd "$d" && JAVA_HOME=$JAVA8_HOME mvn -B -q dependency:go-offline -Dmaven.repo.local=/opt/m2 || true ); \
       ( cd "$d" && JAVA_HOME=$JAVA8_HOME mvn -B org.jacoco:jacoco-maven-plugin:0.8.12:prepare-agent test org.jacoco:jacoco-maven-plugin:0.8.12:report -Dmaven.repo.local=/opt/m2 > "/opt/baselines/$id.log" 2>&1 || true ); \
+      python3 /opt/legacybench/evidence.py tests "$d" > "/opt/baselines/$id.tests.txt" || true; \
+      python3 /opt/legacybench/evidence.py coverage "$d" > "/opt/baselines/$id.cov.json" || true; \
       ( cd "$d" && JAVA_HOME=$JAVA17_HOME mvn -B -q dependency:go-offline -Dmaven.repo.local=/opt/m2 || true ); \
       ( cd "$d" && JAVA_HOME=$JAVA17_HOME mvn -B -q test-compile -Dmaven.repo.local=/opt/m2 || true ); \
       ( cd "$d" && mvn -B -q clean -Dmaven.repo.local=/opt/m2 || true ); \

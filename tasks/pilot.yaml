@@ -30,6 +30,9 @@ tasks:
     loc: 1153
     java_files: 3
     est_output_tokens: 11530
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 61332
+      tiktoken/o200k_base: 54229
   stratum: S
   split: public
   baseline:
@@ -42,7 +45,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -68,6 +73,9 @@ tasks:
     loc: 1216
     java_files: 3
     est_output_tokens: 12160
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 37260
+      tiktoken/o200k_base: 22701
   stratum: S
   split: public
   baseline:
@@ -80,7 +88,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -106,6 +116,9 @@ tasks:
     loc: 5046
     java_files: 27
     est_output_tokens: 50460
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 232548
+      tiktoken/o200k_base: 136592
   stratum: M
   split: public
   baseline:
@@ -118,7 +131,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -144,6 +159,9 @@ tasks:
     loc: 5107
     java_files: 17
     est_output_tokens: 51070
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 190906
+      tiktoken/o200k_base: 107607
   stratum: M
   split: public
   baseline:
@@ -156,7 +174,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -182,6 +202,9 @@ tasks:
     loc: 13947
     java_files: 100
     est_output_tokens: 139470
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 266577
+      tiktoken/o200k_base: 155416
   stratum: L
   split: public
   baseline:
@@ -194,7 +217,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -220,6 +245,9 @@ tasks:
     loc: 15076
     java_files: 109
     est_output_tokens: 150760
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 329562
+      tiktoken/o200k_base: 182641
   stratum: L
   split: public
   baseline:
@@ -232,7 +260,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -258,6 +288,9 @@ tasks:
     loc: 1016
     java_files: 7
     est_output_tokens: 10160
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 38050
+      tiktoken/o200k_base: 21473
   stratum: B
   split: public
   baseline:
@@ -270,7 +303,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -295,6 +330,9 @@ tasks:
     loc: 1027
     java_files: 5
     est_output_tokens: 10270
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 81163
+      tiktoken/o200k_base: 50289
   stratum: B
   split: public
   baseline:
@@ -307,7 +345,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -332,6 +372,9 @@ tasks:
     loc: 1042
     java_files: 33
     est_output_tokens: 10420
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 34715
+      tiktoken/o200k_base: 18092
   stratum: B
   split: public
   baseline:
@@ -344,7 +387,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -369,6 +414,9 @@ tasks:
     loc: 1087
     java_files: 14
     est_output_tokens: 10870
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 37501
+      tiktoken/o200k_base: 20238
   stratum: B
   split: public
   baseline:
@@ -381,7 +429,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -406,6 +456,9 @@ tasks:
     loc: 1141
     java_files: 17
     est_output_tokens: 11410
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 21960
+      tiktoken/o200k_base: 11450
   stratum: B
   split: public
   baseline:
@@ -418,7 +471,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -443,6 +498,9 @@ tasks:
     loc: 1241
     java_files: 16
     est_output_tokens: 12410
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 42364
+      tiktoken/o200k_base: 22886
   stratum: B
   split: public
   baseline:
@@ -455,7 +513,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -480,6 +540,9 @@ tasks:
     loc: 4702
     java_files: 28
     est_output_tokens: 47020
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 337563
+      tiktoken/o200k_base: 171581
   stratum: B
   split: public
   baseline:
@@ -492,7 +555,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -517,6 +582,9 @@ tasks:
     loc: 4741
     java_files: 27
     est_output_tokens: 47410
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 109215
+      tiktoken/o200k_base: 55935
   stratum: B
   split: public
   baseline:
@@ -529,7 +597,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -554,6 +624,9 @@ tasks:
     loc: 4767
     java_files: 18
     est_output_tokens: 47670
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 72270
+      tiktoken/o200k_base: 43589
   stratum: B
   split: public
   baseline:
@@ -566,7 +639,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05
@@ -591,6 +666,9 @@ tasks:
     loc: 5319
     java_files: 58
     est_output_tokens: 53190
+    prompt_tokens:
+      anthropic/claude-opus-5-5: 187281
+      tiktoken/o200k_base: 103970
   stratum: B
   split: public
   baseline:
@@ -603,7 +681,9 @@ tasks:
     - build
     - tests_pass
     - test_files_unchanged
+    - test_config_unchanged
     - test_count_non_decreasing
+    - executed_tests_superset
     - class_major_version
     - coverage_guard
     coverage_floor_relative: -0.05

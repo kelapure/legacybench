@@ -1,11 +1,12 @@
 """Inspect task definitions for the pilot.
 
-    inspect eval legacybench/tasks.py@pilot_single_shot --model anthropic/claude-fable-5-1 \
-        -T strata=S,M,L --cost-limit 9 --log-dir logs/
+    inspect eval legacybench/tasks.py@pilot_single_shot --model anthropic/claude-opus-5-5 \
+        -T strata=S,M,L -T max_tokens=MAX --cost-limit 4 --log-dir logs/
     inspect eval legacybench/tasks.py@pilot_agentic --model google/gemini-4-argon \
         -T strata=S,M,L,B --cost-limit 1.5 --log-dir logs/
 
-Both tasks read tasks/pilot.yaml. Model prices are registered from prices.yaml at
+Both tasks read tasks/pilot.yaml. The single-shot task refuses to run without an
+explicit -T max_tokens (the registered per-model output cap). Model prices are registered from prices.yaml at
 import so --cost-limit is enforced per sample; a model with an incomplete price
 entry is refused.
 """
@@ -36,6 +37,8 @@ mkdir -p /workspace
 rm -rf /workspace/repo
 cp -r {image_dir} /workspace/repo
 chown -R agent:agent /workspace/repo
+# cp keeps the read-only mode of the reference copy; the agent needs a writable one.
+chmod -R u+w /workspace/repo
 chmod -R a-w {image_dir} || true
 """
 
@@ -84,12 +87,13 @@ def pilot_single_shot(
     strata: str = "S,M,L",
     emit_all_files: bool = True,
     arm: str = "single_shot",
+    max_tokens: int | None = None,
 ) -> Task:
     m = Manifest.load(manifest)
     lim = m.default_limits["single_shot"]
     return Task(
         dataset=_dataset(manifest, strata, "single_shot"),
-        solver=single_shot(emit_all_files=emit_all_files),
+        solver=single_shot(emit_all_files=emit_all_files, max_tokens=max_tokens),
         scorer=migration_gates(),
         sandbox=("docker", COMPOSE),
         message_limit=lim.messages,

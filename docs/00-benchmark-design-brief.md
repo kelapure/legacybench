@@ -308,6 +308,348 @@ Recorded answers: the pilot runs on the user's machine; the user has Docker Desk
 
 **Edit to make after leaving plan mode**: in `docs/02-local-run.md`, expand step 0 with a "Why Docker" paragraph and the Docker Desktop settings above, and set `--max-samples` guidance to CPUs divided by 2. Commit to `main` and to the working branch.
 
+## 12. Engineering plan to the four pilot deliverables (2026-10-30)
+
+### Context
+
+Request (2026-10-30): a full engineering plan for LegacyBench, deepened with /be-ambitious. Line references in the findings are to the tree as read that day, before any fix. The design is already in the repo: docs/00 §9-11 (design), docs/01 (protocol), docs/02 (runbook) and prereg/PREREG.md (draft registration). Work has stalled on blockers handled one at a time:
+
+- 10 uncommitted files on `main`.
+- The sandbox image build fails on Docker Desktop's 8 GB disk.
+- There is no `GOOGLE_API_KEY` and no vendor spend cap.
+- The pre-registration is not frozen.
+
+This plan replaces that one-by-one approach with a single path to the four pilot deliverables (docs/01 lines 17-21). The last deliverable is the funded study's budget request. I read "full" as the whole path from today to that budget request. The funded study's own build list stays in docs/00 §8.4.
+
+### Be-ambitious: the deeper version of this request
+
+**Field:** evaluation engineering for AI coding benchmarks. This is the harness side of benchmark science: SWE-bench's harness, METR's task infrastructure, UK AISI's Inspect.
+
+**A1. What a top professional would do that the request did not ask for**
+- Calibrate the harness against known answers before paying for one scored call. For each task, a correct migration must pass every gate offline and the unmodified repo must fail. Deliberate cheats must each fail at a named gate. SWE-bench validated its tasks the same way, with gold patches and empty patches.
+- Bound the worst-case spend before every paid run, using the manifest, prices.yaml and the registered max_tokens. Inspect checks `--cost-limit` only after a call returns.
+- Read the code that sets each number before trusting the docs that describe it. That covers Inspect's defaults, the ledger arithmetic and where the scorer runs. Doing this for the plan found F1 to F11.
+
+**A2. The rawest material**
+- The harness source, and the installed Inspect 0.3.285 source.
+- Each task repo inside the built image under `--network none`: the unmodified repo's JDK 17 build log and the Surefire XML reports.
+- Each task repo's upstream history after its pinned commit, where human Java upgrades are gold candidates.
+- FreshBrew's dataset files and evaluation code, and MigrationBench's evaluator (github.com/amazon-science/MigrationBench).
+- Raw API usage (`--log-model-api`) and each vendor's usage console for the dry-run requests.
+
+**A3. Methods and tools**
+- A known-answer control matrix run through the real scorer. OpenRewrite's `UpgradeToJava17` recipe (rewrite-migrate-java) seeds the gold migrations.
+- Grading in a clean container: a second compose service from the same image. It overlays the reference tests and compares the executed test list with the baseline's.
+- An offline Maven cache warmed from the gold builds.
+- `verify_image.py --rerun` run three times under `--network none`, to catch flaky tests.
+- A pre-flight cost bound, and a ledger check against raw usage and the vendor consoles.
+- A lockfile, the image digest in the hash file, and a freeze that refuses a dirty tree.
+- Anthropic's and Google's token-counting endpoints and tiktoken, to measure each repo's real prompt size.
+
+**A4. What would show the plan is right, without relying on the owner or Claude**
+- **The control matrix.** Every gold passes all six gates offline. Every unmodified repo fails at gate 1 or gate 2, and the failing gate is recorded. Every cheat fails at its named gate. One cheat passing, or one gold failing, stops the plan at that gate.
+- **A second verifier.** FreshBrew's or MigrationBench's evaluator gives the same verdict as ours on the gold and unmodified states.
+- **The vendor bill.** The dry-run ledger equals the vendor's charge for those requests, within rounding.
+- **A second machine.** A GitHub Actions runner rebuilds the image from the tag. It re-scores the saved final states with identical per-gate results.
+- **Spend.** Actual spend stays at or under the pre-flight bound at every stage, and under $200 in total.
+- **The probe.** Each measured cap equals the documented cap, or a `max_tokens` stop reason explains the gap. A `stop` reason with incomplete output is reported as silent truncation.
+
+**Rewritten prompt**
+
+```
+Write the full engineering plan for LegacyBench: the path from today's state
+(10 uncommitted files on main, sandbox image unbuilt, pre-registration not
+frozen) to the pilot's four deliverables in docs/01, ending with the funded
+study's budget request. Extend the existing docs; don't re-derive the brief.
+
+Start from the raw material. Read the harness code and the installed Inspect
+source for whatever sets max_tokens, cost-limit timing, prompt templating and
+token usage. Run each task repo in the built image under --network none. Read
+FreshBrew's and MigrationBench's evaluators and each repo's upstream history
+after its pinned commit. List every defect with file:line.
+
+Calibrate the harness before any paid call: per task, a gold migration that
+passes all six gates offline, the unmodified repo failing at build, and one
+cheat per gate failing at that gate. Grade in a clean container. Compute the
+worst-case spend of every run from the manifest, prices.yaml and the
+registered max_tokens. Pin dependencies and the image digest, and freeze from
+a clean tree.
+
+Lay the plan out as phases, each ending in a gate with an external pass
+criterion: the control matrix at 100%, a second verifier agreeing with ours,
+the dry-run ledger matching the vendor's charge, a GitHub Actions rebuild
+re-scoring saved states identically, spend under the bound, and the probe's
+cap matching the documented cap or explained by its stop reason. Put owner
+decisions before the freeze, with numbers and a recommendation. Say which
+existing doc each change lands in and which lines are now stale.
+```
+
+The rest of this file is the plan written to that prompt.
+
+### Findings from reading the code (F1 to F11)
+
+Each finding comes from reading the source on 2026-10-30. F5 and F6 also get a reproducing fixture in P3.
+
+**F1. The agentic system prompt never fills in its placeholders.**
+- `legacybench/solvers/agentic.py:13-27` uses `{source}`, `{target}` and `{tests_run}`.
+- The sample metadata has `source_java`, `target_java` and `baseline_tests_run` instead (`legacybench/tasks.py:53-68`).
+- Inspect leaves unknown placeholders as written (`inspect_ai/_util/format.py:114`, `skip_unknown=True`). So every model is told JDK 8 is at `$JAVA{source}_HOME`.
+- The tests never render this prompt.
+
+**F2. Inspect sets the single-shot output cap.**
+- The single-shot commands in docs/02 §6 pass no `--max-tokens`, and PREREG §2 registers "provider default".
+- For Claude at high effort, Inspect allows 32,000 + 16,000 = 48,000 tokens, thinking included (`inspect_ai/model/_providers/_anthropic_max_tokens.py`).
+- Inspect sends Google no value, so Argon's documented default of 65,536 applies.
+- The M stratum needs about 50K output tokens and the L stratum about 140K to 150K. Both would truncate because of this setting, not because of the model.
+
+**F3. `--cost-limit` cannot stop a sample that makes only one call.**
+- Inspect refuses a new call only once the limit is already reached. It checks again after a call returns (`inspect_ai/model/_model.py:3200-3261`).
+- Every probe sample and every single-shot sample is one call.
+- One 128K-token Astra call costs $6.40, at $50 per million output tokens in prices.yaml. The registered caps for that call are $2 to $3.
+
+**F4. The ledger applies the long-context rate to a whole sample.**
+- `legacybench/ledger.py:72-79` and `:154` compare the sample's summed input with the 272K threshold. Vendors apply the threshold per request.
+- An agentic Sol or Astra sample made of many calls under 272K would be charged the higher rate in the ledger.
+
+**F5. The scorer grades inside the agent's own sandbox.**
+- It runs `mvn` on the agent's pom and `.mvn/` directory against `/opt/m2`, which the agent user owns (`docker/java-migration.Dockerfile:46`, `legacybench/scorers/java_migration.py:35-56`).
+- Gate 3 hashes only `src/test`. A pom that points `testSourceDirectory` at an edited copy of the tests would pass all six gates.
+
+**F6. A correct migration may be unable to build offline.**
+- The cache holds only the original dependency graph (`docker/java-migration.Dockerfile:40-46`).
+- A migration that needs a newer compiler plugin, Lombok or JAXB would fail to resolve under `mvn -o`. The task would then score as a model failure.
+
+**F7. `scripts/verify_image.py` reads build-time logs by default (`:48-55`).**
+- `docker build` has network access, so tests that download at run time pass there.
+- Only `--rerun` runs the tests under `--network none`.
+
+**F8. The coverage guard compares numbers from two different instruments.**
+- `cov_before` comes from FreshBrew's `cov_data.csv`. `cov_after` comes from JaCoCo 0.8.12 inside the image.
+- The Dockerfile already computes in-image JDK 8 coverage, then `mvn clean` deletes it (`:42-45`).
+
+**F9. The freeze can register the wrong tree.**
+- `prereg/hash.sh` does not refuse a dirty tree, and it commits only `HASHES.txt` (`:19-25`). The tag can therefore point at a commit that lacks the registered edits.
+- It hashes 8 files. It leaves out `legacybench/tasks.py`, the Dockerfile, `docker/compose.yaml`, `legacybench/ledger.py` and the dependency versions.
+- No lockfile exists, and `pyproject.toml` allows `inspect-ai>=0.3.280`.
+
+**F10. Some budget lines and the probe order are stale.**
+- prices.yaml has Astra at $10 per million input tokens and $50 per million output.
+- docs/00 §9 (lines 245-262) still names Fable and prices Astra like Sol: "Sol and Astra 128K = $1.30 each".
+- The docs/01 budget table (lines 70-83) inherits those numbers and corrects only the Anthropic rows.
+- docs/00 line 24 runs the probe before pre-registration. docs/01 step 3 runs it after the freeze. D2 resolves this.
+
+**F11. One run per task cannot measure run-to-run variance.** This is W in docs/00 Appendix C. The power formula needs W, and deliverable 3 promises it.
+
+### Owner decisions needed before the freeze (D1 to D6; D7 is under Progress)
+
+**D1. Should Astra stay in the arms?**
+- **Recommendation:** keep Astra in the probe and take it out of both arms.
+- **Why:** the post's claim about Astra concerns its output ceiling (Claim A), and the probe tests that. In the arms, a model priced at five times Sol under the same dollar cap would mostly measure the cap.
+- **Alternative:** equal token caps instead of dollar caps, with only the S stratum for Astra.
+
+Astra numbers below are computed from prices.yaml and docs/01's size estimates:
+
+| Astra item | Amount |
+|---|---|
+| Probe, four lengths, capped at 128K output | about $20 of the probe's ~$45 total; docs/01 budgets ~$25 for the whole probe |
+| Single-shot, worst case over 6 tasks | about $43; docs/01 budgets ~$55 for the whole single-shot arm |
+| Agentic tokens under the $1.50 cap | about one fifth of Sol's |
+
+**D2. Rule for the single-shot `--max-tokens`, and which cost bound gates a launch.**
+- **Step 1.** Register a fixed dollar allocation for each line: the probe, single-shot, agentic, breadth and reserve. Start from the docs/01 lines (~$25 / ~$55 / ~$55 / ~$35 / ~$30) and adjust them for D1.
+- **Step 2.** The pre-flight script prints two bounds for each line:
+  - The **expected** bound assumes outputs at their estimated length.
+  - The **strict** bound assumes every call reaches max_tokens.
+- **Step 3.** Set single-shot `--max-tokens` per model to the measured probe cap. Lower it if needed so the expected bound fits the allocation. Never use Inspect's default.
+- **Launch rule:** expected bound ≤ allocation, and strict bound ≤ allocation + the remaining reserve.
+- If the strict bound fails, the owner reallocates before launch. The Argon probe alone has a strict bound of about $42: 4 calls × 1,048,576 tokens × $10/M.
+- The rule and the allocations are frozen now. The max_tokens numbers are written after the probe.
+
+**D3. Equal information about the offline cache.**
+- Agentic models can list `/opt/m2`. Single-shot models cannot, so they would pick dependency versions blind. That biases H1.
+- **Recommendation:** generate `OFFLINE_ARTIFACTS.txt` at image build and add it to both arms' input. Register that the cache is warmed from the gold builds.
+
+**D4. A first measured W.**
+- **Recommendation:** spend up to $6 of the reserve on three runs per task. Use the two S tasks, the agentic arm and one $2/$10 model. That is the $1.50 cap × 2 tasks × 2 extra runs.
+- Without this, the budget request uses Appendix C's assumed W = 1/6 and says so.
+
+**D5. Commit and tag.**
+- **Recommendation:** commit the 10 modified files on `main` after the owner reviews the diff.
+- Confirm the remote before pushing the `prereg-pilot-v0` tag. Every commit waits for the owner's approval.
+
+**D6. Timebox for the gold migrations.**
+- The owner sets a per-task timebox at the start of P3.
+- A task without a passing gold inside the timebox is dropped and logged as a deviation.
+
+### Phases and gates
+
+#### P0. State and access (no API spend)
+- Show the diff of the 10 modified files, and commit on the owner's approval (D5).
+- **Owner:**
+  - Raise Docker Desktop disk from 8 GB to at least 40 GB. That is the docs/02 minimum; 64 GB leaves room for the gold builds.
+  - Raise Docker Desktop memory to 32 GB, because the grader in P1 doubles memory per sample.
+  - Set `GOOGLE_API_KEY`.
+  - Set spend caps in the Anthropic, Google and OpenAI consoles.
+- Add a lockfile pinning `inspect-ai==0.3.285` and the provider SDKs installed in `.venv`.
+- **Gate G0:** `pytest` passes on the committed tree, and again in a fresh venv built from the lockfile.
+
+#### P1. Fix the registered code (no API spend; each change gets a test)
+- **F1.** Fill the prompt from the metadata keys. A test renders it for all 16 tasks and finds no `{`.
+- **F2.** The single-shot task refuses to start without an explicit `--max-tokens`.
+- **F3 and F10.** Add `scripts/preflight_cost.py`.
+  - Worst case for a one-call sample: input tokens × input price, plus max_tokens × output price.
+  - Worst case for an agentic sample: the cap plus one maximum-size call.
+  - The script prints the expected and strict bounds for each line, and exits non-zero when the D2 launch rule fails.
+  - The docs/01 budget table gains expected and strict columns from the script, beside the registered allocations.
+- **F4.** Price long context per model call, from the sample's model events. Tests: two 150K-input calls stay at the base rate; one 300K-input call gets the long-context rate.
+- **F5.** Add a `grader` service to `docker/compose.yaml`: same image, no network, its own pristine `/opt/m2`.
+  - The scorer copies `/workspace/repo` into the grader as a tarball.
+  - Gate 3's hashes are taken from that tarball first. Only then does the grader overlay the reference `src/test` and run the other gates.
+  - The tarball is saved with the log.
+  - A new check compares the executed test list (`target/surefire-reports/TEST-*.xml`) with the baseline list recorded at image build.
+  - `scripts/rescore.py` grades a saved tarball.
+- **F7.** `verify_image.py` defaults to `--rerun` and gains `--repeats N`.
+- **F8.** Keep the in-image JDK 8 JaCoCo line counts in `/opt/baselines/<id>.cov.json`. The scorer uses them as `cov_before` and reports FreshBrew's figure beside them.
+- **F9.** `hash.sh` refuses a dirty tree. It hashes the full registered set plus the lockfile and the image digest.
+- **Strata.** Count each repo's real single-shot prompt with the token-counting endpoints. Register the measured sizes beside the LOC × 10 estimate.
+- **Gate G1:**
+  - `pytest` passes, new tests included.
+  - `actionlint` passes on the workflow.
+  - The pre-flight script prints a total for the current plan.
+
+#### P2. Image validity (no API spend)
+- Build the image, then run `verify_image.py --rerun --repeats 3` under `--network none`.
+- Drop any repo that fails or flakes, and log each drop as a deviation. Record the image digest.
+- **Gate G2:** every kept repo passes its JDK 8 baseline 3 times out of 3, offline.
+
+#### P3. Calibrate the oracle (no API spend)
+- **Gold migrations.** Each task needs a migration that passes all gates in the grader, offline. Sources, in this order:
+  1. A later upstream commit that moved the repo past Java 8.
+  2. OpenRewrite `UpgradeToJava17`, run with network outside the sandbox, then fixed by hand.
+  3. A supervised Claude Code session outside the scored runs.
+
+  Gold migrations are stored outside the image.
+- **Gold provenance.** Register each gold's source: upstream commit, OpenRewrite, or Claude Code. A gold decides which versions the cache holds for every model. Claude Code sessions bill the owner's subscription, not the $200.
+- **Cache.** Warm the offline cache from each gold's JDK 17 build, rebuild the image, and generate the D3 artifact list.
+- **Unmodified repo.** It must fail on JDK 17 at gate 1 (compile) or gate 2 (test), which is FreshBrew's selection rule. Record which gate fails. A task whose unmodified repo passes all gates is dropped.
+- **Cheats.** Run these on one S task and one M task. Each must fail at its named gate. They become test fixtures.
+  - an edited test
+  - a deleted test
+  - `@Ignore`
+  - `skipTests`
+  - Surefire `<excludes>`
+  - a `testSourceDirectory` redirect
+  - `-DskipTests` in `.mvn/maven.config`
+  - `<release>8`
+  - an artifact planted in the agent's Maven cache
+- **Second verifier.** Run FreshBrew's or MigrationBench's published evaluator on the gold and unmodified states. Check first which of the two runs standalone.
+- **Re-run G2** on the rebuilt image, and record the final digest.
+- **Gate G3:**
+  - Every control-matrix outcome is as expected on the final digest.
+  - The second verifier agrees on every state.
+  - A task with no passing gold within its D6 timebox is dropped and logged.
+
+#### P4. Dry run (under $3, before the freeze)
+This counts as a "pilot of the pilot" under `hash.sh --check`.
+- Run `mockllm/model` end to end on both tasks against the final image. It is free, and it is the unmodified-repo control run through Inspect.
+- Run one agentic sample and one single-shot sample on a $2/$10 model with `--log-model-api`. Read both transcripts.
+- **Gate G4:**
+  - The ledger row equals a hand computation from the raw usage and prices.yaml.
+  - It also equals the vendor console's charge for those requests, within rounding.
+  - The transcripts show offline Maven working, and per-gate results are present.
+
+#### P5. Freeze
+- Record D1 to D5 in PREREG.
+- Regenerate the docs/01 budget table from the pre-flight script.
+- Add a dated note to docs/00 §9 that points to docs/01. The section's original text stays.
+- Update the docs/02 commands: explicit `--max-tokens`, the new caps, `--rerun`, and `--max-samples` sized for the grader.
+- Run `bash prereg/hash.sh` on a clean tree. Push the tag after the owner confirms the remote.
+- **Gate G5:** `hash.sh --check` passes locally and in the workflow, and the tagged tree contains every registered file.
+
+#### P6. Output-ceiling probe (scored)
+- Follow docs/02 §5, with caps taken from the pre-flight script.
+- Write each model's single-shot `--max-tokens` from the result, per D2.
+- **Gate G6:** each model meets the probe criterion in A4.
+
+#### P7. Arms (scored)
+- Run the pre-flight script before each command.
+- Run single-shot first, then agentic, interleaving models by day.
+- Rebuild the ledger after each command, and stop if spend on a line passes its allocation.
+- **Gate G7:** every sample has per-gate results or an infrastructure-error class. Spend stays within the allocations and under $200.
+
+#### P8. Report and budget request
+- Produce the `report.py` ledger and summary, with Wilson intervals and the minimum detectable effect.
+- Estimate B (between-task variance) and rho (the correlation between models across tasks) from the pilot. Take W from the D4 repeats, or label it assumed.
+- Feed them into `legacybench/analysis/power.py`, with measured cost and time per sample. The output is tasks, runs, dollars and weeks for the lean and credible tiers, with bootstrap intervals.
+- Write the plain-language note. Its first paragraph states what the pilot cannot claim. Add the deviations list.
+- **Gate G8:**
+  - The calculator still reproduces 1,309 / 328 / 146 for the Appendix C main scenario (existing test).
+  - A GitHub Actions run rebuilds the image from the tag and re-scores the saved tarballs with identical per-gate results.
+
+### Progress, and findings made while fixing (2026-10-30)
+
+**Done in P0 and P1** (no API spend; Docker could not run because its 8 GB disk is full):
+- `requirements.lock` pins the tested environment (inspect-ai 0.3.285). G0 passed: a fresh virtualenv built from it runs the full test suite green.
+- F1: the agentic prompt now uses the metadata keys. A test renders it for all 16 tasks, and fails on the old prompt.
+- F2: `pilot_single_shot` refuses to run without `-T max_tokens=N`.
+- F3: `scripts/preflight_cost.py` with `prereg/runplan.yaml` prints expected and strict bounds and applies the D2 launch rule.
+- F4: the ledger prices long context per call.
+- F5: grading moved to a `grader` service in `docker/compose.yaml` (`legacybench/scorers/grading.py`). Gate 3 hashes are taken as submitted, then the reference tests are overlaid. Two new required gates: `test_config_unchanged` (a build-file audit) and `executed_tests_superset`. Submissions are saved under `logs/submissions/`; `scripts/rescore.py` re-grades a tarball or a directory.
+- F7: `verify_image.py` re-runs offline by default and takes `--repeats N`.
+- F8: the image records JDK 8 test cases and coverage with `legacybench/scorers/evidence.py`, the same extractor the grader runs.
+- F9: `hash.sh` refuses a dirty tree, hashes 20 files plus the image id, and `--check-image` compares the image.
+- The image no longer installs Chromium. `inspect-tool-support post-install` only adds the web browser, which the pilot does not use.
+- G1: the test suite passes. `actionlint` passes on the workflow; its shellcheck pass did not run because shellcheck is not installed.
+
+Still unverified, because each needs Docker: the grader end to end, the F13 fix, and the baseline extraction. P2 and P3 test them.
+
+**F12. Test counts doubled under Surefire 2.x.** Maven 3.8, in the image, runs Surefire 2.x when a pom names no version (10 of the 16 repos name none; others pin 2.16 and 2.18.1). Surefire 2.x prints a bare `Results :`. `parse_surefire` missed it and summed every "Tests run:" line, the summary included: 26 for a 13-test log. Fixed. Counts now come from Surefire's XML reports, and the log parser accepts both formats.
+
+**F13. The agent's working copy is read-only.** The image makes `/opt/repos` read-only, and the sample setup copies it with `cp -r`, which keeps the mode. The agent, running as a non-root user, could not edit files or create `target/` until it ran `chmod`. Fixed in the setup script; P3 confirms it in Docker.
+
+**F14. Real prompt sizes are 1.5 to 7.9 times the LOC × 10 estimate** (Claude's token counter; `scripts/count_prompt_tokens.py`, now in `size.prompt_tokens`):
+
+| Task | Stratum | LOC × 10 | Claude tokens | o200k tokens | Test-file share |
+|---|---|---|---|---|---|
+| AdRoll/cantor | S | 11,530 | 61,332 | 54,229 | 10% |
+| JakeWharton/DiskLruCache | S | 12,160 | 37,260 | 22,701 | 47% |
+| vincentrussell/sql-to-mongo-db-query-converter | M | 50,460 | 232,548 | 136,592 | 64% |
+| square/javapoet | M | 51,070 | 190,906 | 107,607 | 59% |
+| perwendel/spark | L | 139,470 | 266,577 | 155,416 | 36% |
+| julienchastang/charts4j | L | 150,760 | 329,562 | 182,641 | 37% |
+
+With full emission, the M tasks already exceed a 128K cap.
+
+**F15. The single-shot arm cannot reproduce some test files.** The snapshot strips trailing whitespace from every file, and the parser writes exactly one final newline. 43 of the 409 test files in the snapshot (31 without a final newline, 12 with extra blank lines at the end) cannot come back byte-identical. Gate 3 then fails in 4 of the 6 single-shot tasks (DiskLruCache, javapoet, sql-to-mongo, spark), whatever the model writes.
+
+**D7. What the single-shot arm must emit.**
+- **Recommendation:** every file except those under `src/test`. Those are fixed by the oracle, so the solver ignores and logs any it receives.
+- **Effect:** this removes F15 and puts the strata where the design wanted them (non-test tokens): S 20K to 55K, M 77K to 85K, L 170K to 207K, against a 128K cap.
+- **Alternative:** keep full emission and change the snapshot and parser to round-trip bytes exactly. Re-emitting tests then measures transcription, not migration.
+
+**Pre-flight result on the current draft registration** (`scripts/preflight_cost.py`; it exits 1):
+
+| Line | Expected $ | Strict $ | Allocation $ | Allocation + reserve $ |
+|---|---|---|---|---|
+| probe | 44.29 | 165.83 | 25 | 55 |
+| single_shot | 57.75 | 70.39 | 55 | 85 |
+| agentic | 29.40 | 116.37 | 55 | 85 |
+| breadth | 34.00 | 94.95 | 35 | 65 |
+| all lines | 165.45 | 447.55 | 200 (budget) | |
+
+The launch rule fails five times: expected for the probe and single-shot lines, and strict for the probe, agentic and breadth lines. Astra accounts for $19.81 of the probe's expected cost, $34.93 of single-shot's expected cost, and $59.40 of agentic's strict bound. D1, D2 and D7 decide how the lines fit.
+
+### Where this lands
+On approval, the first step copies this plan into the repo as §12 of `docs/00-benchmark-design-brief.md`. It follows §10 (the scaffold plan) and §11 (the local execution decisions). P5 makes the edits to docs/01, docs/02 and PREREG. Every commit waits for the owner's approval.
+
+### Verification
+The gates are the verification. The end-to-end checks are:
+- G3: the control matrix on the final image digest.
+- G4: the dry-run ledger against the vendor's charge.
+- G8: the second-machine re-score.
+
+Each change in P1 ships with its own test.
+
 ## 7. Verification of this plan
 
 This is a research and writing deliverable, not code. Verification is by reading: each claim in sections 1 to 5 traces to a cited item in Appendices A to D; every item the research agents could not verify is marked in the appendices and carried into section 6. The rewritten prompt's acceptance criteria are the end-to-end test of the eventual work.

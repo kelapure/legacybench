@@ -26,5 +26,7 @@ for t in m["tasks"]:
     print("cloned", t["id"], t["commit"][:12])
 EOF
 
+# The image runs the same evidence extractor as the grader; the build context is docker/.
+cp "$ROOT/legacybench/scorers/evidence.py" "$ROOT/docker/evidence.py"
 docker build -f "$ROOT/docker/java-migration.Dockerfile" -t "$TAG" "$ROOT/docker"
 echo "built $TAG"

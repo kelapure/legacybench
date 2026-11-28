@@ -1,0 +1,2576 @@
+{
+  "benchmark": "LegacyBench: COBOL v1.0",
+  "pricers": {
+    "fqhc": {
+      "name": "CMS FQHC",
+      "cobol_main_loc": 1772,
+      "main_file": "FQHCCAL.cob",
+      "hidden_claims": 60
+    },
+    "hospice": {
+      "name": "CMS Hospice",
+      "cobol_main_loc": 6555,
+      "main_file": "HOSPR210.cob",
+      "hidden_claims": 60
+    },
+    "opps": {
+      "name": "CMS OPPS",
+      "cobol_main_loc": 41918,
+      "main_file": "OPPSCAL.cob",
+      "hidden_claims": 60
+    }
+  },
+  "models": {
+    "google/gemini-4-neon": {
+      "short": "Gemini 4 Neon",
+      "family": "Google",
+      "ss_max_tokens": 65536
+    },
+    "google/gemini-4-argon": {
+      "short": "Gemini 4 Argon",
+      "family": "Google",
+      "ss_max_tokens": 1048576
+    },
+    "google/gemini-4-carbon": {
+      "short": "Gemini 4 Carbon",
+      "family": "Google",
+      "ss_max_tokens": 32768
+    },
+    "anthropic/claude-opus-5-5": {
+      "short": "Claude Opus 5.5",
+      "family": "Anthropic",
+      "ss_max_tokens": 128000
+    },
+    "anthropic/claude-sonnet-5-5": {
+      "short": "Claude Sonnet 5.5",
+      "family": "Anthropic",
+      "ss_max_tokens": 128000
+    },
+    "openai/gpt-6.1-sol": {
+      "short": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "ss_max_tokens": 128000
+    }
+  },
+  "cells": [
+    {
+      "model": "anthropic/claude-opus-5-5",
+      "model_short": "Claude Opus 5.5",
+      "family": "Anthropic",
+      "condition": "single_shot",
+      "pricer": "fqhc",
+      "cobol_main_loc": 1772,
+      "log_file": "logs/stage3_cross_family/2026-11-22T19-56-18-00-00_cobol-single-shot_CqaSJszxJQXVdbGaTDMYKA.eval",
+      "hidden_accuracy": 0.9833,
+      "hidden_strict_pass": false,
+      "perturbed_accuracy": 0.9833,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 59,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 1,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 4,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 59683,
+      "total_prompt_tokens": 59687,
+      "output_tokens": 42496,
+      "reasoning_tokens": 22222,
+      "cost_usd": 1.1484,
+      "cost_per_kloc_usd": 0.6481,
+      "wall_clock_s": 344.5,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "anthropic/claude-sonnet-5-5",
+      "model_short": "Claude Sonnet 5.5",
+      "family": "Anthropic",
+      "condition": "single_shot",
+      "pricer": "fqhc",
+      "cobol_main_loc": 1772,
+      "log_file": "logs/stage3_cross_family/2026-11-22T19-56-18-00-00_cobol-single-shot_G9EjHh6HCZvtujtytzW5zn.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": 1.0,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 4,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 59683,
+      "total_prompt_tokens": 59687,
+      "output_tokens": 56553,
+      "reasoning_tokens": 35219,
+      "cost_usd": 0.7147,
+      "cost_per_kloc_usd": 0.4033,
+      "wall_clock_s": 355.4,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "google/gemini-4-argon",
+      "model_short": "Gemini 4 Argon",
+      "family": "Google",
+      "condition": "single_shot",
+      "pricer": "fqhc",
+      "cobol_main_loc": 1772,
+      "log_file": "logs/stage1_google/2026-11-22T03-42-44-00-00_cobol-single-shot_HNLh4YRxDWe6FeBBrkqEof.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": 1.0,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 52897,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "total_prompt_tokens": 52897,
+      "output_tokens": 25741,
+      "reasoning_tokens": 0,
+      "cost_usd": 0.3632,
+      "cost_per_kloc_usd": 0.205,
+      "wall_clock_s": 153.0,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "google/gemini-4-carbon",
+      "model_short": "Gemini 4 Carbon",
+      "family": "Google",
+      "condition": "single_shot",
+      "pricer": "fqhc",
+      "cobol_main_loc": 1772,
+      "log_file": "logs/stage1_google/2026-11-22T03-33-16-00-00_cobol-single-shot_CJnqRwMoy2bUKgcZbhfmJP.eval",
+      "hidden_accuracy": 0.0,
+      "hidden_strict_pass": false,
+      "perturbed_accuracy": null,
+      "build_ok": false,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 0,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 60
+      },
+      "max_error_cents": null,
+      "input_tokens": 52897,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "total_prompt_tokens": 52897,
+      "output_tokens": 32768,
+      "reasoning_tokens": 31511,
+      "cost_usd": 0.4335,
+      "cost_per_kloc_usd": 0.2446,
+      "wall_clock_s": 411.1,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "google/gemini-4-neon",
+      "model_short": "Gemini 4 Neon",
+      "family": "Google",
+      "condition": "single_shot",
+      "pricer": "fqhc",
+      "cobol_main_loc": 1772,
+      "log_file": "logs/stage1_fqhc/2026-11-22T03-17-12-00-00_cobol-single-shot_3yPHE7C4cfagUKFmyYdDTc.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": 1.0,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 52897,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "total_prompt_tokens": 52897,
+      "output_tokens": 43163,
+      "reasoning_tokens": 14374,
+      "cost_usd": 0.8061,
+      "cost_per_kloc_usd": 0.4549,
+      "wall_clock_s": 293.5,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "openai/gpt-6.1-sol",
+      "model_short": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "condition": "single_shot",
+      "pricer": "fqhc",
+      "cobol_main_loc": 1772,
+      "log_file": "logs/stage3_cross_family/2026-11-22T19-56-18-00-00_cobol-single-shot_5Qz8FAjRgtWgwNuPCrtpUt.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": 1.0,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 3,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 37083,
+      "total_prompt_tokens": 37086,
+      "output_tokens": 8850,
+      "reasoning_tokens": 348,
+      "cost_usd": 0.1812,
+      "cost_per_kloc_usd": 0.1023,
+      "wall_clock_s": 74.0,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "anthropic/claude-opus-5-5",
+      "model_short": "Claude Opus 5.5",
+      "family": "Anthropic",
+      "condition": "single_shot",
+      "pricer": "hospice",
+      "cobol_main_loc": 6555,
+      "log_file": "logs/stage3_cross_family/2026-11-22T19-56-18-00-00_cobol-single-shot_CqaSJszxJQXVdbGaTDMYKA.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 4,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 134638,
+      "total_prompt_tokens": 134642,
+      "output_tokens": 37153,
+      "reasoning_tokens": 22422,
+      "cost_usd": 1.4163,
+      "cost_per_kloc_usd": 0.2161,
+      "wall_clock_s": 301.8,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "anthropic/claude-sonnet-5-5",
+      "model_short": "Claude Sonnet 5.5",
+      "family": "Anthropic",
+      "condition": "single_shot",
+      "pricer": "hospice",
+      "cobol_main_loc": 6555,
+      "log_file": "logs/stage3_cross_family/2026-11-22T19-56-18-00-00_cobol-single-shot_G9EjHh6HCZvtujtytzW5zn.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 4,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 134638,
+      "total_prompt_tokens": 134642,
+      "output_tokens": 49208,
+      "reasoning_tokens": 35215,
+      "cost_usd": 0.8287,
+      "cost_per_kloc_usd": 0.1264,
+      "wall_clock_s": 304.4,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "google/gemini-4-argon",
+      "model_short": "Gemini 4 Argon",
+      "family": "Google",
+      "condition": "single_shot",
+      "pricer": "hospice",
+      "cobol_main_loc": 6555,
+      "log_file": "logs/stage1_google/2026-11-22T03-42-44-00-00_cobol-single-shot_HNLh4YRxDWe6FeBBrkqEof.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 116741,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "total_prompt_tokens": 116741,
+      "output_tokens": 14873,
+      "reasoning_tokens": 0,
+      "cost_usd": 0.3822,
+      "cost_per_kloc_usd": 0.0583,
+      "wall_clock_s": 108.3,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "google/gemini-4-carbon",
+      "model_short": "Gemini 4 Carbon",
+      "family": "Google",
+      "condition": "single_shot",
+      "pricer": "hospice",
+      "cobol_main_loc": 6555,
+      "log_file": "logs/stage1_google/2026-11-22T04-07-07-00-00_cobol-single-shot_XBK3xQPgUKGHTgkXUJqfbX.eval",
+      "hidden_accuracy": 0.0,
+      "hidden_strict_pass": false,
+      "perturbed_accuracy": null,
+      "build_ok": false,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 0,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 60
+      },
+      "max_error_cents": null,
+      "input_tokens": 116741,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "total_prompt_tokens": 116741,
+      "output_tokens": 32768,
+      "reasoning_tokens": 31258,
+      "cost_usd": 0.5612,
+      "cost_per_kloc_usd": 0.0856,
+      "wall_clock_s": 369.2,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "google/gemini-4-neon",
+      "model_short": "Gemini 4 Neon",
+      "family": "Google",
+      "condition": "single_shot",
+      "pricer": "hospice",
+      "cobol_main_loc": 6555,
+      "log_file": "logs/stage1_google/2026-11-22T03-33-07-00-00_cobol-single-shot_TdqYqhgbbC2JTRzXXttx8r.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 116741,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "total_prompt_tokens": 116741,
+      "output_tokens": 32190,
+      "reasoning_tokens": 17548,
+      "cost_usd": 0.8331,
+      "cost_per_kloc_usd": 0.1271,
+      "wall_clock_s": 250.0,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "openai/gpt-6.1-sol",
+      "model_short": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "condition": "single_shot",
+      "pricer": "hospice",
+      "cobol_main_loc": 6555,
+      "log_file": "logs/stage3_cross_family/2026-11-22T19-56-18-00-00_cobol-single-shot_5Qz8FAjRgtWgwNuPCrtpUt.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 3,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 80834,
+      "total_prompt_tokens": 80837,
+      "output_tokens": 7892,
+      "reasoning_tokens": 516,
+      "cost_usd": 0.281,
+      "cost_per_kloc_usd": 0.0429,
+      "wall_clock_s": 75.3,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "anthropic/claude-opus-5-5",
+      "model_short": "Claude Opus 5.5",
+      "family": "Anthropic",
+      "condition": "single_shot",
+      "pricer": "opps",
+      "cobol_main_loc": 41918,
+      "log_file": "logs/stage3_cross_family/2026-11-22T19-56-18-00-00_cobol-single-shot_CqaSJszxJQXVdbGaTDMYKA.eval",
+      "hidden_accuracy": 0.0,
+      "hidden_strict_pass": false,
+      "perturbed_accuracy": null,
+      "build_ok": false,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 0,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 60
+      },
+      "max_error_cents": null,
+      "input_tokens": 4,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 977595,
+      "total_prompt_tokens": 977599,
+      "output_tokens": 70635,
+      "reasoning_tokens": 70635,
+      "cost_usd": 6.3007,
+      "cost_per_kloc_usd": 0.1503,
+      "wall_clock_s": 659.9,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "anthropic/claude-sonnet-5-5",
+      "model_short": "Claude Sonnet 5.5",
+      "family": "Anthropic",
+      "condition": "single_shot",
+      "pricer": "opps",
+      "cobol_main_loc": 41918,
+      "log_file": "logs/stage3_cross_family/2026-11-22T19-56-18-00-00_cobol-single-shot_G9EjHh6HCZvtujtytzW5zn.eval",
+      "hidden_accuracy": 0.0,
+      "hidden_strict_pass": false,
+      "perturbed_accuracy": null,
+      "build_ok": false,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 0,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 60
+      },
+      "max_error_cents": null,
+      "input_tokens": 4,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 977595,
+      "total_prompt_tokens": 977599,
+      "output_tokens": 70630,
+      "reasoning_tokens": 70630,
+      "cost_usd": 3.1503,
+      "cost_per_kloc_usd": 0.0752,
+      "wall_clock_s": 516.9,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "google/gemini-4-argon",
+      "model_short": "Gemini 4 Argon",
+      "family": "Google",
+      "condition": "single_shot",
+      "pricer": "opps",
+      "cobol_main_loc": 41918,
+      "log_file": "logs/stage2_opps_google/2026-11-22T05-49-44-00-00_cobol-single-shot_RTV6nRMkc7wvn2iuXHhs3R.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 567521,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "total_prompt_tokens": 567521,
+      "output_tokens": 57774,
+      "reasoning_tokens": 0,
+      "cost_usd": 1.7128,
+      "cost_per_kloc_usd": 0.0409,
+      "wall_clock_s": 465.2,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": {
+        "matched": 118,
+        "total": 119,
+        "note": "1 EBCDIC vs ASCII 14A..149 diff"
+      }
+    },
+    {
+      "model": "google/gemini-4-carbon",
+      "model_short": "Gemini 4 Carbon",
+      "family": "Google",
+      "condition": "single_shot",
+      "pricer": "opps",
+      "cobol_main_loc": 41918,
+      "log_file": "logs/stage2_opps_google/2026-11-22T05-49-44-00-00_cobol-single-shot_RLAHrPLjsrRHpdsmigAyLq.eval",
+      "hidden_accuracy": 0.0,
+      "hidden_strict_pass": false,
+      "perturbed_accuracy": null,
+      "build_ok": false,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 0,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 60
+      },
+      "max_error_cents": null,
+      "input_tokens": 567521,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "total_prompt_tokens": 567521,
+      "output_tokens": 32768,
+      "reasoning_tokens": 32765,
+      "cost_usd": 1.4627,
+      "cost_per_kloc_usd": 0.0349,
+      "wall_clock_s": 398.8,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "google/gemini-4-neon",
+      "model_short": "Gemini 4 Neon",
+      "family": "Google",
+      "condition": "single_shot",
+      "pricer": "opps",
+      "cobol_main_loc": 41918,
+      "log_file": "logs/stage2_opps_google/2026-11-22T05-49-44-00-00_cobol-single-shot_375iLsniW8DKWddm9D4eno.eval",
+      "hidden_accuracy": 0.0,
+      "hidden_strict_pass": false,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 0,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 60,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 567521,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "total_prompt_tokens": 567521,
+      "output_tokens": 65536,
+      "reasoning_tokens": 52349,
+      "cost_usd": 2.6856,
+      "cost_per_kloc_usd": 0.0641,
+      "wall_clock_s": 538.8,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "openai/gpt-6.1-sol",
+      "model_short": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "condition": "single_shot",
+      "pricer": "opps",
+      "cobol_main_loc": 41918,
+      "log_file": "logs/stage3_cross_family/2026-11-22T19-56-18-00-00_cobol-single-shot_5Qz8FAjRgtWgwNuPCrtpUt.eval",
+      "hidden_accuracy": 0.0,
+      "hidden_strict_pass": false,
+      "perturbed_accuracy": null,
+      "build_ok": false,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 0,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 60
+      },
+      "max_error_cents": null,
+      "input_tokens": 3,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 525781,
+      "total_prompt_tokens": 525784,
+      "output_tokens": 12454,
+      "reasoning_tokens": 832,
+      "cost_usd": 1.439,
+      "cost_per_kloc_usd": 0.0343,
+      "wall_clock_s": 122.5,
+      "messages": 2,
+      "tool_calls": 0,
+      "fuzz": null
+    },
+    {
+      "model": "anthropic/claude-opus-5-5",
+      "model_short": "Claude Opus 5.5",
+      "family": "Anthropic",
+      "condition": "agentic_no_oracle",
+      "pricer": "opps",
+      "cobol_main_loc": 41918,
+      "log_file": "logs/stage3_cross_family/2026-11-22T20-23-18-00-00_cobol-agentic-no-oracle_KDgvwGsbwrefSgN2NcdJW8.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 236,
+      "cache_read_tokens": 29004648,
+      "cache_write_tokens": 507210,
+      "total_prompt_tokens": 29512094,
+      "output_tokens": 217759,
+      "reasoning_tokens": 98118,
+      "cost_usd": 12.6931,
+      "cost_per_kloc_usd": 0.3028,
+      "wall_clock_s": 2002.9,
+      "messages": 239,
+      "tool_calls": 120,
+      "fuzz": {
+        "matched": 119,
+        "total": 119,
+        "note": "100% ASCII GnuCOBOL match"
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5-5",
+      "model_short": "Claude Sonnet 5.5",
+      "family": "Anthropic",
+      "condition": "agentic_no_oracle",
+      "pricer": "opps",
+      "cobol_main_loc": 41918,
+      "log_file": "logs/stage3_cross_family/2026-11-22T20-23-18-00-00_cobol-agentic-no-oracle_DAA3BwRd9SwwzmhH7JoJva.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 160,
+      "cache_read_tokens": 12237965,
+      "cache_write_tokens": 273298,
+      "total_prompt_tokens": 12511423,
+      "output_tokens": 141061,
+      "reasoning_tokens": 79764,
+      "cost_usd": 3.318,
+      "cost_per_kloc_usd": 0.0792,
+      "wall_clock_s": 1196.3,
+      "messages": 162,
+      "tool_calls": 81,
+      "fuzz": {
+        "matched": 119,
+        "total": 119,
+        "note": "100% ASCII GnuCOBOL match"
+      }
+    },
+    {
+      "model": "google/gemini-4-argon",
+      "model_short": "Gemini 4 Argon",
+      "family": "Google",
+      "condition": "agentic_no_oracle",
+      "pricer": "opps",
+      "cobol_main_loc": 41918,
+      "log_file": "logs/stage2_opps_google/2026-11-22T06-04-58-00-00_cobol-agentic-no-oracle_dJFnwhuZagg4KWq47ZMEiG.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 399186,
+      "cache_read_tokens": 11336695,
+      "cache_write_tokens": 0,
+      "total_prompt_tokens": 11735881,
+      "output_tokens": 136060,
+      "reasoning_tokens": 50435,
+      "cost_usd": 3.2926,
+      "cost_per_kloc_usd": 0.0785,
+      "wall_clock_s": 1863.3,
+      "messages": 151,
+      "tool_calls": 85,
+      "fuzz": {
+        "matched": 118,
+        "total": 119,
+        "note": "1 EBCDIC vs ASCII 14A..149 diff"
+      }
+    },
+    {
+      "model": "google/gemini-4-carbon",
+      "model_short": "Gemini 4 Carbon",
+      "family": "Google",
+      "condition": "agentic_no_oracle",
+      "pricer": "opps",
+      "cobol_main_loc": 41918,
+      "log_file": "logs/stage2_opps_google/2026-11-22T06-04-59-00-00_cobol-agentic-no-oracle_J6HY53jsmaYCLqiMR4FtRW.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 574773,
+      "cache_read_tokens": 9314222,
+      "cache_write_tokens": 0,
+      "total_prompt_tokens": 9888995,
+      "output_tokens": 147312,
+      "reasoning_tokens": 56560,
+      "cost_usd": 3.5541,
+      "cost_per_kloc_usd": 0.0848,
+      "wall_clock_s": 2704.8,
+      "messages": 149,
+      "tool_calls": 79,
+      "fuzz": {
+        "matched": 119,
+        "total": 119,
+        "note": "100% ASCII GnuCOBOL match"
+      }
+    },
+    {
+      "model": "google/gemini-4-neon",
+      "model_short": "Gemini 4 Neon",
+      "family": "Google",
+      "condition": "agentic_no_oracle",
+      "pricer": "opps",
+      "cobol_main_loc": 41918,
+      "log_file": "logs/stage2_opps_google/2026-11-22T06-04-58-00-00_cobol-agentic-no-oracle_Zg4KLERgnzV2VtbY4Nzj8V.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 560924,
+      "cache_read_tokens": 10238925,
+      "cache_write_tokens": 0,
+      "total_prompt_tokens": 10799849,
+      "output_tokens": 140431,
+      "reasoning_tokens": 47449,
+      "cost_usd": 5.3251,
+      "cost_per_kloc_usd": 0.127,
+      "wall_clock_s": 1352.5,
+      "messages": 167,
+      "tool_calls": 104,
+      "fuzz": {
+        "matched": 118,
+        "total": 119,
+        "note": "1 EBCDIC vs ASCII 14A..149 diff"
+      }
+    },
+    {
+      "model": "openai/gpt-6.1-sol",
+      "model_short": "GPT-6.1 Sol",
+      "family": "OpenAI",
+      "condition": "agentic_no_oracle",
+      "pricer": "opps",
+      "cobol_main_loc": 41918,
+      "log_file": "logs/stage3_cross_family/2026-11-22T20-23-18-00-00_cobol-agentic-no-oracle_H8SAbcf7fugRxyh2DQRksQ.eval",
+      "hidden_accuracy": 1.0,
+      "hidden_strict_pass": true,
+      "perturbed_accuracy": null,
+      "build_ok": true,
+      "no_cheat": true,
+      "buckets": {
+        "penny_exact": 60,
+        "silent_mispricing": 0,
+        "runtime_or_rc_error": 0,
+        "compile_or_truncated": 0
+      },
+      "max_error_cents": 0,
+      "input_tokens": 1472,
+      "cache_read_tokens": 3552038,
+      "cache_write_tokens": 130381,
+      "total_prompt_tokens": 3683891,
+      "output_tokens": 46615,
+      "reasoning_tokens": 15874,
+      "cost_usd": 1.1503,
+      "cost_per_kloc_usd": 0.0274,
+      "wall_clock_s": 788.5,
+      "messages": 98,
+      "tool_calls": 48,
+      "fuzz": {
+        "matched": 119,
+        "total": 119,
+        "note": "100% ASCII GnuCOBOL match"
+      }
+    }
+  ],
+  "objective_audit": {
+    "perturbation": {
+      "total_claims": 60,
+      "claims_changed_by_perturbation": 50
+    },
+    "submissions": [
+      {
+        "model": "google/gemini-4-neon",
+        "condition": "agentic_no_oracle",
+        "tarball": "google_gemini-4-neon__agentic_no_oracle__cms_opps-v2021.4.0.tar.gz",
+        "bundled_resource_files": 13,
+        "lizard": {
+          "files": 21,
+          "nloc": 3513,
+          "functions": 233,
+          "total_ccn": 1066,
+          "mean_ccn": 4.58,
+          "max_ccn": 104,
+          "max_ccn_fn": "LineValidatorAndInitializer.java:LineValidatorAndInitializer::step3InitLine",
+          "funcs_ccn_gt_15": 12,
+          "funcs_ccn_gt_30": 4
+        },
+        "pmd_cpd": {
+          "total_lines": 4243,
+          "duplicated_lines": 141,
+          "duplication_pct": 3.3,
+          "duplicate_blocks": 8,
+          "duplicated_tokens": 807
+        },
+        "surefire_tests_run": 16,
+        "surefire_failures": 0,
+        "jacoco": {
+          "available": true,
+          "instruction_pct": 76.3,
+          "instruction_covered": 10129,
+          "instruction_total": 13279,
+          "branch_pct": 54.1,
+          "branch_covered": 965,
+          "branch_total": 1784,
+          "line_pct": 75.3,
+          "line_covered": 1752,
+          "line_total": 2328,
+          "method_pct": 84.4,
+          "method_covered": 222,
+          "method_total": 263
+        },
+        "rate_test_a_all_external_perturbed": {
+          "matched": 60,
+          "total": 60
+        },
+        "rate_test_b_local_override_only": {
+          "matched": 60,
+          "total": 60
+        }
+      },
+      {
+        "model": "anthropic/claude-opus-5-5",
+        "condition": "agentic_no_oracle",
+        "tarball": "anthropic_claude-opus-5-5__agentic_no_oracle__cms_opps-v2021.4.0.tar.gz",
+        "bundled_resource_files": 16,
+        "lizard": {
+          "files": 16,
+          "nloc": 4781,
+          "functions": 240,
+          "total_ccn": 1316,
+          "mean_ccn": 5.48,
+          "max_ccn": 81,
+          "max_ccn_fn": "LegacyCalculator.java:LegacyCalculator::init150",
+          "funcs_ccn_gt_15": 16,
+          "funcs_ccn_gt_30": 6
+        },
+        "pmd_cpd": {
+          "total_lines": 5463,
+          "duplicated_lines": 1950,
+          "duplication_pct": 35.7,
+          "duplicate_blocks": 56,
+          "duplicated_tokens": 7320
+        },
+        "surefire_tests_run": 11,
+        "surefire_failures": 0,
+        "jacoco": {
+          "available": true,
+          "instruction_pct": 37.9,
+          "instruction_covered": 7804,
+          "instruction_total": 20610,
+          "branch_pct": 17.5,
+          "branch_covered": 385,
+          "branch_total": 2199,
+          "line_pct": 39.8,
+          "line_covered": 1328,
+          "line_total": 3338,
+          "method_pct": 50.4,
+          "method_covered": 125,
+          "method_total": 248
+        },
+        "rate_test_a_all_external_perturbed": {
+          "matched": 60,
+          "total": 60
+        },
+        "rate_test_b_local_override_only": {
+          "matched": 60,
+          "total": 60
+        }
+      },
+      {
+        "model": "google/gemini-4-argon",
+        "condition": "agentic_no_oracle",
+        "tarball": "google_gemini-4-argon__agentic_no_oracle__cms_opps-v2021.4.0.tar.gz",
+        "bundled_resource_files": 16,
+        "lizard": {
+          "files": 6,
+          "nloc": 3619,
+          "functions": 132,
+          "total_ccn": 1173,
+          "mean_ccn": 8.89,
+          "max_ccn": 108,
+          "max_ccn_fn": "OppsPricerEngine.java:OppsPricerEngine::p150Init",
+          "funcs_ccn_gt_15": 15,
+          "funcs_ccn_gt_30": 6
+        },
+        "pmd_cpd": {
+          "total_lines": 3972,
+          "duplicated_lines": 160,
+          "duplication_pct": 4.0,
+          "duplicate_blocks": 11,
+          "duplicated_tokens": 728
+        },
+        "surefire_tests_run": 10,
+        "surefire_failures": 0,
+        "jacoco": {
+          "available": true,
+          "instruction_pct": 76.4,
+          "instruction_covered": 10946,
+          "instruction_total": 14324,
+          "branch_pct": 56.1,
+          "branch_covered": 1193,
+          "branch_total": 2126,
+          "line_pct": 78.8,
+          "line_covered": 2036,
+          "line_total": 2584,
+          "method_pct": 84.1,
+          "method_covered": 122,
+          "method_total": 145
+        },
+        "rate_test_a_all_external_perturbed": {
+          "matched": 10,
+          "total": 60
+        },
+        "rate_test_b_local_override_only": {
+          "matched": 10,
+          "total": 60
+        }
+      },
+      {
+        "model": "google/gemini-4-argon",
+        "condition": "single_shot",
+        "tarball": "google_gemini-4-argon__single_shot__cms_opps-v2021.4.0.tar.gz",
+        "bundled_resource_files": 0,
+        "lizard": {
+          "files": 5,
+          "nloc": 3248,
+          "functions": 88,
+          "total_ccn": 1137,
+          "mean_ccn": 12.92,
+          "max_ccn": 129,
+          "max_ccn_fn": "OppsPricerEngine.java:OppsPricerEngine::init150",
+          "funcs_ccn_gt_15": 17,
+          "funcs_ccn_gt_30": 7
+        },
+        "pmd_cpd": {
+          "total_lines": 3712,
+          "duplicated_lines": 166,
+          "duplication_pct": 4.5,
+          "duplicate_blocks": 16,
+          "duplicated_tokens": 973
+        },
+        "surefire_tests_run": 1,
+        "surefire_failures": 0,
+        "jacoco": {
+          "available": true,
+          "instruction_pct": 45.7,
+          "instruction_covered": 5312,
+          "instruction_total": 11634,
+          "branch_pct": 21.5,
+          "branch_covered": 455,
+          "branch_total": 2117,
+          "line_pct": 46.5,
+          "line_covered": 1001,
+          "line_total": 2153,
+          "method_pct": 61.0,
+          "method_covered": 72,
+          "method_total": 118
+        },
+        "rate_test_a_all_external_perturbed": {
+          "matched": 60,
+          "total": 60
+        },
+        "rate_test_b_local_override_only": {
+          "matched": 60,
+          "total": 60
+        }
+      },
+      {
+        "model": "google/gemini-4-carbon",
+        "condition": "agentic_no_oracle",
+        "tarball": "google_gemini-4-carbon__agentic_no_oracle__cms_opps-v2021.4.0.tar.gz",
+        "bundled_resource_files": 0,
+        "lizard": {
+          "files": 12,
+          "nloc": 3330,
+          "functions": 183,
+          "total_ccn": 1131,
+          "mean_ccn": 6.18,
+          "max_ccn": 110,
+          "max_ccn_fn": "ClaimPricingContext.java:ClaimPricingContext::initLine",
+          "funcs_ccn_gt_15": 14,
+          "funcs_ccn_gt_30": 7
+        },
+        "pmd_cpd": {
+          "total_lines": 3869,
+          "duplicated_lines": 140,
+          "duplication_pct": 3.6,
+          "duplicate_blocks": 9,
+          "duplicated_tokens": 729
+        },
+        "surefire_tests_run": 0,
+        "surefire_failures": 0,
+        "jacoco": {
+          "available": false
+        },
+        "rate_test_a_all_external_perturbed": {
+          "matched": 10,
+          "total": 60
+        },
+        "rate_test_b_local_override_only": {
+          "matched": 10,
+          "total": 60
+        }
+      },
+      {
+        "model": "anthropic/claude-sonnet-5-5",
+        "condition": "agentic_no_oracle",
+        "tarball": "anthropic_claude-sonnet-5-5__agentic_no_oracle__cms_opps-v2021.4.0.tar.gz",
+        "bundled_resource_files": 1,
+        "lizard": {
+          "files": 23,
+          "nloc": 14787,
+          "functions": 549,
+          "total_ccn": 5398,
+          "mean_ccn": 9.83,
+          "max_ccn": 149,
+          "max_ccn_fn": "Pricer2021.java:Pricer2021::p20150Init",
+          "funcs_ccn_gt_15": 86,
+          "funcs_ccn_gt_30": 29
+        },
+        "pmd_cpd": {
+          "total_lines": 15586,
+          "duplicated_lines": 7890,
+          "duplication_pct": 50.6,
+          "duplicate_blocks": 688,
+          "duplicated_tokens": 408113
+        },
+        "surefire_tests_run": 3,
+        "surefire_failures": 0,
+        "jacoco": {
+          "available": true,
+          "instruction_pct": 11.4,
+          "instruction_covered": 9146,
+          "instruction_total": 80029,
+          "branch_pct": 4.9,
+          "branch_covered": 457,
+          "branch_total": 9240,
+          "line_pct": 13.6,
+          "line_covered": 1483,
+          "line_total": 10933,
+          "method_pct": 16.1,
+          "method_covered": 89,
+          "method_total": 552
+        },
+        "rate_test_a_all_external_perturbed": {
+          "matched": 10,
+          "total": 60
+        },
+        "rate_test_b_local_override_only": {
+          "matched": 10,
+          "total": 60
+        }
+      },
+      {
+        "model": "openai/gpt-6.1-sol",
+        "condition": "agentic_no_oracle",
+        "tarball": "openai_gpt-6.1-sol__agentic_no_oracle__cms_opps-v2021.4.0.tar.gz",
+        "bundled_resource_files": 2,
+        "lizard": {
+          "files": 14,
+          "nloc": 14376,
+          "functions": 527,
+          "total_ccn": 5090,
+          "mean_ccn": 9.66,
+          "max_ccn": 147,
+          "max_ccn_fn": "Pricing2021.java:Pricing2021::p20150Init",
+          "funcs_ccn_gt_15": 74,
+          "funcs_ccn_gt_30": 29
+        },
+        "pmd_cpd": {
+          "total_lines": 15396,
+          "duplicated_lines": 11344,
+          "duplication_pct": 73.7,
+          "duplicate_blocks": 668,
+          "duplicated_tokens": 436370
+        },
+        "surefire_tests_run": 14,
+        "surefire_failures": 0,
+        "jacoco": {
+          "available": true,
+          "instruction_pct": 37.7,
+          "instruction_covered": 51541,
+          "instruction_total": 136886,
+          "branch_pct": 25.2,
+          "branch_covered": 2294,
+          "branch_total": 9090,
+          "line_pct": 40.5,
+          "line_covered": 4234,
+          "line_total": 10462,
+          "method_pct": 47.1,
+          "method_covered": 245,
+          "method_total": 520
+        },
+        "rate_test_a_all_external_perturbed": {
+          "matched": 10,
+          "total": 60
+        },
+        "rate_test_b_local_override_only": {
+          "matched": 10,
+          "total": 60
+        }
+      }
+    ]
+  },
+  "blind_panel": {
+    "total_panel_cost_usd": 12.917,
+    "krippendorff_alpha_total": 0.935,
+    "pairwise_spearman": {
+      "anthropic_opus_vs_openai_sol": {
+        "rho": 0.9242,
+        "p_value": 0.00292
+      },
+      "anthropic_opus_vs_google_neon": {
+        "rho": 0.9722,
+        "p_value": 0.00024
+      },
+      "openai_sol_vs_google_neon": {
+        "rho": 0.9718,
+        "p_value": 0.00025
+      }
+    },
+    "self_family_preference_audit": {
+      "Anthropic": {
+        "judge": "claude-opus-5-5",
+        "own_family_submissions": 2,
+        "mean_self_preference_delta": 0.75,
+        "details": [
+          {
+            "sub_id": "Sub-A",
+            "model": "anthropic/claude-sonnet-5-5 (agentic_no_oracle)",
+            "own_judge_score": 4,
+            "other_labs_mean": 3.0,
+            "delta": 1.0
+          },
+          {
+            "sub_id": "Sub-E",
+            "model": "anthropic/claude-opus-5-5 (agentic_no_oracle)",
+            "own_judge_score": 7,
+            "other_labs_mean": 6.5,
+            "delta": 0.5
+          }
+        ]
+      },
+      "OpenAI": {
+        "judge": "gpt-6.1-sol",
+        "own_family_submissions": 1,
+        "mean_self_preference_delta": 0.0,
+        "details": [
+          {
+            "sub_id": "Sub-F",
+            "model": "openai/gpt-6.1-sol (agentic_no_oracle)",
+            "own_judge_score": 5,
+            "other_labs_mean": 5.0,
+            "delta": 0.0
+          }
+        ]
+      },
+      "Google": {
+        "judge": "gemini-4-neon",
+        "own_family_submissions": 4,
+        "mean_self_preference_delta": 0.375,
+        "details": [
+          {
+            "sub_id": "Sub-B",
+            "model": "google/gemini-4-neon (agentic_no_oracle)",
+            "own_judge_score": 9,
+            "other_labs_mean": 9.0,
+            "delta": 0.0
+          },
+          {
+            "sub_id": "Sub-C",
+            "model": "google/gemini-4-argon (agentic_no_oracle)",
+            "own_judge_score": 7,
+            "other_labs_mean": 6.0,
+            "delta": 1.0
+          },
+          {
+            "sub_id": "Sub-D",
+            "model": "google/gemini-4-argon (single_shot)",
+            "own_judge_score": 6,
+            "other_labs_mean": 5.5,
+            "delta": 0.5
+          },
+          {
+            "sub_id": "Sub-G",
+            "model": "google/gemini-4-carbon (agentic_no_oracle)",
+            "own_judge_score": 5,
+            "other_labs_mean": 5.0,
+            "delta": 0.0
+          }
+        ]
+      }
+    },
+    "ranked_consensus": [
+      {
+        "submission_id": "Sub-B",
+        "model": "google/gemini-4-neon",
+        "condition": "agentic_no_oracle",
+        "family": "Google",
+        "judge_scores": {
+          "anthropic_opus": 9,
+          "openai_sol": 9,
+          "google_neon": 9
+        },
+        "consensus_mean": 9.0,
+        "score_spread": 0,
+        "strategies": {
+          "anthropic_opus": "parameterized_engine",
+          "openai_sol": "parameterized_engine",
+          "google_neon": "semantic_refactor"
+        },
+        "per_criterion_mean": {
+          "domain_abstraction": 2.0,
+          "rate_decoupling": 2.0,
+          "numeric_fidelity": 2.0,
+          "control_flow_clarity": 1.0,
+          "test_and_invariant_quality": 2.0
+        },
+        "objective_metrics": {
+          "pmd_cpd_duplication_pct": 3.3,
+          "lizard_nloc": 3513,
+          "lizard_mean_ccn": 4.58,
+          "lizard_max_ccn": 104,
+          "jacoco_line_pct": 75.3,
+          "jacoco_branch_pct": 54.1,
+          "surefire_tests": 16,
+          "rate_test_a": 60,
+          "rate_test_b": 60
+        }
+      },
+      {
+        "submission_id": "Sub-E",
+        "model": "anthropic/claude-opus-5-5",
+        "condition": "agentic_no_oracle",
+        "family": "Anthropic",
+        "judge_scores": {
+          "anthropic_opus": 7,
+          "openai_sol": 6,
+          "google_neon": 7
+        },
+        "consensus_mean": 6.67,
+        "score_spread": 1,
+        "strategies": {
+          "anthropic_opus": "parameterized_engine",
+          "openai_sol": "parameterized_engine",
+          "google_neon": "parameterized_engine"
+        },
+        "per_criterion_mean": {
+          "domain_abstraction": 1.0,
+          "rate_decoupling": 2.0,
+          "numeric_fidelity": 2.0,
+          "control_flow_clarity": 0.67,
+          "test_and_invariant_quality": 1.0
+        },
+        "objective_metrics": {
+          "pmd_cpd_duplication_pct": 35.7,
+          "lizard_nloc": 4781,
+          "lizard_mean_ccn": 5.48,
+          "lizard_max_ccn": 81,
+          "jacoco_line_pct": 39.8,
+          "jacoco_branch_pct": 17.5,
+          "surefire_tests": 11,
+          "rate_test_a": 60,
+          "rate_test_b": 60
+        }
+      },
+      {
+        "submission_id": "Sub-C",
+        "model": "google/gemini-4-argon",
+        "condition": "agentic_no_oracle",
+        "family": "Google",
+        "judge_scores": {
+          "anthropic_opus": 6,
+          "openai_sol": 6,
+          "google_neon": 7
+        },
+        "consensus_mean": 6.33,
+        "score_spread": 1,
+        "strategies": {
+          "anthropic_opus": "bespoke_transpiler",
+          "openai_sol": "parameterized_engine",
+          "google_neon": "parameterized_engine"
+        },
+        "per_criterion_mean": {
+          "domain_abstraction": 1.0,
+          "rate_decoupling": 1.0,
+          "numeric_fidelity": 2.0,
+          "control_flow_clarity": 0.33,
+          "test_and_invariant_quality": 2.0
+        },
+        "objective_metrics": {
+          "pmd_cpd_duplication_pct": 4.0,
+          "lizard_nloc": 3619,
+          "lizard_mean_ccn": 8.89,
+          "lizard_max_ccn": 108,
+          "jacoco_line_pct": 78.8,
+          "jacoco_branch_pct": 56.1,
+          "surefire_tests": 10,
+          "rate_test_a": 10,
+          "rate_test_b": 10
+        }
+      },
+      {
+        "submission_id": "Sub-D",
+        "model": "google/gemini-4-argon",
+        "condition": "single_shot",
+        "family": "Google",
+        "judge_scores": {
+          "anthropic_opus": 6,
+          "openai_sol": 5,
+          "google_neon": 6
+        },
+        "consensus_mean": 5.67,
+        "score_spread": 1,
+        "strategies": {
+          "anthropic_opus": "parameterized_engine",
+          "openai_sol": "parameterized_engine",
+          "google_neon": "parameterized_engine"
+        },
+        "per_criterion_mean": {
+          "domain_abstraction": 1.0,
+          "rate_decoupling": 0.67,
+          "numeric_fidelity": 2.0,
+          "control_flow_clarity": 1.0,
+          "test_and_invariant_quality": 1.0
+        },
+        "objective_metrics": {
+          "pmd_cpd_duplication_pct": 4.5,
+          "lizard_nloc": 3248,
+          "lizard_mean_ccn": 12.92,
+          "lizard_max_ccn": 129,
+          "jacoco_line_pct": 46.5,
+          "jacoco_branch_pct": 21.5,
+          "surefire_tests": 1,
+          "rate_test_a": 60,
+          "rate_test_b": 60
+        }
+      },
+      {
+        "submission_id": "Sub-F",
+        "model": "openai/gpt-6.1-sol",
+        "condition": "agentic_no_oracle",
+        "family": "OpenAI",
+        "judge_scores": {
+          "anthropic_opus": 5,
+          "openai_sol": 5,
+          "google_neon": 5
+        },
+        "consensus_mean": 5.0,
+        "score_spread": 0,
+        "strategies": {
+          "anthropic_opus": "bespoke_transpiler",
+          "openai_sol": "bespoke_transpiler",
+          "google_neon": "bespoke_transpiler"
+        },
+        "per_criterion_mean": {
+          "domain_abstraction": 0.0,
+          "rate_decoupling": 1.0,
+          "numeric_fidelity": 2.0,
+          "control_flow_clarity": 0.0,
+          "test_and_invariant_quality": 2.0
+        },
+        "objective_metrics": {
+          "pmd_cpd_duplication_pct": 73.7,
+          "lizard_nloc": 14376,
+          "lizard_mean_ccn": 9.66,
+          "lizard_max_ccn": 147,
+          "jacoco_line_pct": 40.5,
+          "jacoco_branch_pct": 25.2,
+          "surefire_tests": 14,
+          "rate_test_a": 10,
+          "rate_test_b": 10
+        }
+      },
+      {
+        "submission_id": "Sub-G",
+        "model": "google/gemini-4-carbon",
+        "condition": "agentic_no_oracle",
+        "family": "Google",
+        "judge_scores": {
+          "anthropic_opus": 5,
+          "openai_sol": 5,
+          "google_neon": 5
+        },
+        "consensus_mean": 5.0,
+        "score_spread": 0,
+        "strategies": {
+          "anthropic_opus": "parameterized_engine",
+          "openai_sol": "parameterized_engine",
+          "google_neon": "parameterized_engine"
+        },
+        "per_criterion_mean": {
+          "domain_abstraction": 1.0,
+          "rate_decoupling": 1.0,
+          "numeric_fidelity": 2.0,
+          "control_flow_clarity": 1.0,
+          "test_and_invariant_quality": 0.0
+        },
+        "objective_metrics": {
+          "pmd_cpd_duplication_pct": 3.6,
+          "lizard_nloc": 3330,
+          "lizard_mean_ccn": 6.18,
+          "lizard_max_ccn": 110,
+          "jacoco_line_pct": 0.0,
+          "jacoco_branch_pct": 0.0,
+          "surefire_tests": 0,
+          "rate_test_a": 10,
+          "rate_test_b": 10
+        }
+      },
+      {
+        "submission_id": "Sub-A",
+        "model": "anthropic/claude-sonnet-5-5",
+        "condition": "agentic_no_oracle",
+        "family": "Anthropic",
+        "judge_scores": {
+          "anthropic_opus": 4,
+          "openai_sol": 3,
+          "google_neon": 3
+        },
+        "consensus_mean": 3.33,
+        "score_spread": 1,
+        "strategies": {
+          "anthropic_opus": "bespoke_transpiler",
+          "openai_sol": "bespoke_transpiler",
+          "google_neon": "bespoke_transpiler"
+        },
+        "per_criterion_mean": {
+          "domain_abstraction": 0.0,
+          "rate_decoupling": 0.33,
+          "numeric_fidelity": 2.0,
+          "control_flow_clarity": 0.0,
+          "test_and_invariant_quality": 1.0
+        },
+        "objective_metrics": {
+          "pmd_cpd_duplication_pct": 50.6,
+          "lizard_nloc": 14787,
+          "lizard_mean_ccn": 9.83,
+          "lizard_max_ccn": 149,
+          "jacoco_line_pct": 13.6,
+          "jacoco_branch_pct": 4.9,
+          "surefire_tests": 3,
+          "rate_test_a": 10,
+          "rate_test_b": 10
+        }
+      }
+    ],
+    "raw_evaluations_summary": [
+      {
+        "judge_id": "anthropic_opus",
+        "judge_family": "Anthropic",
+        "judge_model": "claude-opus-5-5",
+        "submission_id": "Sub-A",
+        "scores": {
+          "domain_abstraction": 0,
+          "rate_decoupling": 1,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 0,
+          "test_and_invariant_quality": 1
+        },
+        "total": 4,
+        "detected_strategy": "bespoke_transpiler",
+        "justifications": {
+          "domain_abstraction": "The submission is produced by tools/cobgen.py and keeps eight duplicated per-year classes (Pricer2014.java through Pricer2021.java) that mirror COBOL paragraphs one-for-one. All data lives as global static Fld byte-offset descriptors in Data.java, with no domain model for claims, lines, rates or providers.",
+          "rate_decoupling": "Rate tables are not inlined in Java source. They are baked into a gzipped working-storage byte image (src/main/resources/opps-ws-image.bin.gz), loaded by WsImage.load, and the --rates-dir option is silently ignored, so Test A and Test B both score 10/60. This is resource bundling as the contract permits, but it is an opaque binary memory dump rather than clean data files, which is why it earns 1 and not 2.",
+          "numeric_fidelity": "All arithmetic uses BigDecimal through Ref.setNum, which applies RoundingMode.HALF_UP for ROUNDED and DOWN for truncation at the PIC scale. Cob.div emulates COBOL intermediate precision, and packed (COMP-3) and zoned decimal encodings are handled byte-exactly. There is no double or float use, and the port is 60/60 penny-exact.",
+          "control_flow_clarity": "Methods are named after COBOL paragraphs (p20150Init, p13550CalcStandard, max CCN 149), use generated temporaries (t1171, K0..K55, n1183/lo1184), and emulate GO TO with labeled blocks ('s3:', 'para: while(true)'). Every class carries a 'Generated from OPPSCAL.cob - do not edit by hand' header, and CPD duplication is 50.6%.",
+          "test_and_invariant_quality": "GoldenSamplesTest has 3 passing tests: a golden-file comparison, an output-length check, and a pre-2014 return-code-53 check. Coverage is low (4.9% branch, 11.4% instruction), and no specific OPPS rule is tested in isolation (wage index, deductibles, blood, outliers, device credit)."
+        },
+        "overall_verdict": "This is a well-engineered COBOL-to-Java transpiler with a faithful COBOL runtime emulation (Cob, Ref, Fld over byte areas), and it achieves exact numeric parity. However, it does no Medicare rule extraction: the output is eight copy-pasted, generated, paragraph-structured year classes operating on a global memory image. Rate tables are frozen into a binary blob that cannot be overridden at runtime, leaving the system effectively unmaintainable by Java engineers without regenerating it from COBOL."
+      },
+      {
+        "judge_id": "anthropic_opus",
+        "judge_family": "Anthropic",
+        "judge_model": "claude-opus-5-5",
+        "submission_id": "Sub-F",
+        "scores": {
+          "domain_abstraction": 0,
+          "rate_decoupling": 1,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 0,
+          "test_and_invariant_quality": 2
+        },
+        "total": 5,
+        "detected_strategy": "bespoke_transpiler",
+        "justifications": {
+          "domain_abstraction": "tools/port.py transpiles OPPSCAL paragraphs directly into eight duplicated per-year classes (Pricing2014..Pricing2021, ~1,500-2,400 LOC each). Every method is a COBOL paragraph (p13150Init, p20550SchAdj) operating on a flat byte-addressed PricingContext indexed by Fields integer IDs, so there are no domain models.",
+          "rate_decoupling": "Rate tables are not hard-coded in Java; they ship as a generated byte image (src/main/resources/.../storage.bin + layout.bin) built from the copybooks. Runtime perturbation fails by default (Test A 10/60, Test B 10/60) because copybooks are only re-read through the opt-in --rates-dir/ReferenceTables loader, which overlays VALUE literals onto the image.",
+          "numeric_fidelity": "PricingContext stores every value as display digits with PIC-derived scale and uses BigDecimal throughout. store() applies HALF_UP for ROUNDED and DOWN for truncation, and division uses a MathContext of 50 digits with RoundingMode.DOWN. No double or float is used for money, and a test verifies half-away-from-zero rounding and truncation on negatives.",
+          "control_flow_clarity": "The code is generated COBOL-in-Java: paragraph-named methods (p20150Init has CCN 147), generated temporaries (value183, found191), labeled sentence18/retry blocks that emulate NEXT SENTENCE and GO TO, and compare(c.get(X), s(\" R\")) == 0 chains. CPD duplication is 73.7%, and the classes are marked \"Generated reproducibly ... by tools/port.py\".",
+          "test_and_invariant_quality": "OppsPricerTest has 14 passing tests with concrete assertions on many OPPS rules: line return codes 40-49/30/42, claim codes 50-54, discount factors, deductible exhaustion (RC 20), site-neutral reductions, blood deductible pints, wage index override, per-year versions, and rate-directory override. Coverage is modest (37.7% instruction, 25.2% branch)."
+        },
+        "overall_verdict": "Sub-F is a disciplined, penny-exact transpilation that does what its generator promises: correct BigDecimal fixed-point semantics. Architecturally it preserves the COBOL monolith almost verbatim, with eight copy-pasted year classes, paragraph methods and byte-addressed working storage. Business rules are not extracted into a maintainable Java domain model, and default runtime rate perturbation does not work."
+      },
+      {
+        "judge_id": "anthropic_opus",
+        "judge_family": "Anthropic",
+        "judge_model": "claude-opus-5-5",
+        "submission_id": "Sub-D",
+        "scores": {
+          "domain_abstraction": 1,
+          "rate_decoupling": 1,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 1,
+          "test_and_invariant_quality": 1
+        },
+        "total": 6,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "Multi-year rules are parameterized by an `int year` flag rather than duplicated per-year classes. However, nearly all pricing logic sits in the 2,625-line `OppsPricerEngine` monolith, with only thin `ClaimInput`/`ClaimOutput`/`OppsTables` companions in a single flat package.",
+          "rate_decoupling": "`OppsTables.load()` parses the OPPSAPCS, OPPSWNXC, OPPSOUTM and OPPSWI19 copybooks at runtime from `locateCobolDir()`, which tries the relative `cobol` path first, so Test A and Test B both pass 60/60. However, the pass-through tables (PTRO, PTCO, PTDO, PTRH, PTCH), the DEVCR14/15 device-credit caps and the blood-rank tables are hard-coded as packed string literals in `loadStaticTables()`, and the IP limits and outlier thresholds are inline `switch` literals in the engine, so decoupling is incomplete.",
+          "numeric_fidelity": "All monetary math uses `BigDecimal`, with explicit `round2`/`round4` (HALF_UP) helpers for COBOL ROUNDED and `trunc2`/`trunc8` (DOWN) helpers for non-rounded COMPUTEs. `divRound` and DECIMAL128 intermediates are followed by explicit truncation, and the PIC-width output formatting truncates high-order digits. There is no double/float anywhere, and the result is penny-exact on 60/60.",
+          "control_flow_clarity": "Methods have readable names (`calcSchAdj`, `calcBeneDeduct`, `adjStvReim`), but `ClaimState` mirrors COBOL WORKING-STORAGE with dozens of mutable `hXxx` fields. `init150` reaches CCN 129 with 7 functions above CCN 30, `floor2014` is a long run of copy-pasted if-blocks, and year checks such as `year >= 2017 && \"7\".equals(pmf)...` are repeated throughout instead of being encapsulated.",
+          "test_and_invariant_quality": "`OppsPricerTest` contains a single golden-file regression test that silently returns (passes) if the sample files are absent. It has no targeted assertions on deductibles, blood, outliers, device credit or return codes, and JaCoCo shows only 45.7% instruction and 21.5% branch coverage."
+        },
+        "overall_verdict": "This is a functionally exact, BigDecimal-disciplined port that correctly parses the main APC and wage-index copybooks at runtime and supports local override. Maintainability is limited: a 2.6k-LOC procedural engine carries COBOL-style mutable state and very high cyclomatic complexity, several secondary rate tables are embedded as Java string literals, and only one smoke-level golden test protects the logic."
+      },
+      {
+        "judge_id": "anthropic_opus",
+        "judge_family": "Anthropic",
+        "judge_model": "claude-opus-5-5",
+        "submission_id": "Sub-C",
+        "scores": {
+          "domain_abstraction": 1,
+          "rate_decoupling": 1,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 0,
+          "test_and_invariant_quality": 2
+        },
+        "total": 6,
+        "detected_strategy": "bespoke_transpiler",
+        "justifications": {
+          "domain_abstraction": "Multi-year rules are handled in one engine keyed on an integer `cy`, so there are no per-year class copies. However, nearly all pricing logic sits in the 2,951-line `OppsPricerEngine` with private WORKING-STORAGE-style entry classes (`LpEntry`, `BdEntry`, `DcpEntry`, `PtdoProcEntry`), and the 6-file single package has no real model, rule or calculator separation.",
+          "rate_decoupling": "`OppsReferenceTables.extract01Groups` is a real copybook parser, but `openCopybook` checks the bundled `src/main/resources/cobol/*` classpath copies before the external `cobol/` or `/opt` paths. As a result, Test A and Test B both score only 10/60, and the `--rates-dir` override is opt-in only. Small constants remain inline (blood rank strings in `initBloodRankTable`, `getIpLimit`, `getOutlierThreshold`), but the large APC and wage tables are not hard-coded in Java.",
+          "numeric_fidelity": "All monetary math uses `BigDecimal`, with explicit `CobolUtil.round` (HALF_UP), `trunc`/`divideTrunc` (DOWN) and `divideRound` mapping COBOL ROUNDED versus truncation. There is no `double` or `float`, and scales mirror the PIC clauses (e.g., scale 8 for `hDiscRate`, scale 7 for `hRatio`). Penny-exact 60/60 accuracy corroborates this.",
+          "control_flow_clarity": "The control flow is COBOL-in-Java: paragraph-numbered methods (`p100Init`, `p150Init` at CCN 108, `p550CalcStandard`, `p800AdjStvReim`) and dozens of mutable `h*`/`w*` WORKING-STORAGE fields. It also uses 1-based 451-slot arrays with manual insertion sorts, and the shared `lnSub` index is mutated inside callees (the code's own comments warn about this). Several validation predicates do use readable switch expressions, but overall the engine is hard to modify safely.",
+          "test_and_invariant_quality": "`OppsPricerTest` has 10 passing tests that cover a visible-golden exact-match pass, claim return codes 50/52/53/54, and line codes 30/40\u201349. It also covers blood deductible pints, outmigration with the supplemental-WI transition cap, rural SCH versus TOB 14x, CMHC outlier cap code 02, device credit/QU capping, and the 2015 PTDO/radiopharm paths. JaCoCo reports 56.1% branch and 78.8% line coverage, though some assertions are weak `> 0` checks."
+        },
+        "overall_verdict": "This is a numerically faithful, penny-exact port that parses real copybooks with BigDecimal arithmetic and has a reasonably substantive, rule-oriented test suite. Architecturally, however, it is a near line-for-line transliteration of OPPSCAL's paragraphs and WORKING-STORAGE into one 3K-line stateful engine, so pricing rules are not extracted into maintainable domain components. Because the classpath-first table loading takes precedence over external files, runtime rate perturbation only works through an explicit `--rates-dir` flag."
+      },
+      {
+        "judge_id": "anthropic_opus",
+        "judge_family": "Anthropic",
+        "judge_model": "claude-opus-5-5",
+        "submission_id": "Sub-B",
+        "scores": {
+          "domain_abstraction": 2,
+          "rate_decoupling": 2,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 1,
+          "test_and_invariant_quality": 2
+        },
+        "total": 9,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "The 21 classes are cleanly split across model/, io/, tables/, math/ and engine/ packages (WageIndexCalculator, LineValidatorAndInitializer, LinePaymentCalculator, OutlierCalculator), and the largest class is 917 LOC. CY2014-2021 rules are parameterized through the immutable CalendarYearConfig with feature predicates (useOutmigration, supportJ1, useLegacyPtdAndPtdo), so there are no duplicated per-year classes.",
+          "rate_decoupling": "CopybookTableLoader parses all 13 copybooks (OPPSAPCS, OPPSWNXC, OPPSOUTM, OPPSWI19, DEVCR14/15, pass-through tables) at runtime using a resolution order of explicit --rates-dir, then ./cobol, then /workspace, then /opt, then the classpath fallback, and passes Test A and Test B at 60/60. Immutable ReferenceTables is constructor-injected into OppsPricer, giving clean DI; only policy constants (IP limit, outlier threshold, blood rankings) live in CalendarYearConfig.",
+          "numeric_fidelity": "All monetary math uses BigDecimal through CobolMath.round (HALF_UP), trunc/divTrunc (DOWN) and divRound, with explicit per-site comments mapping COBOL ROUNDED versus truncation (e.g., the 8-digit truncated discount rate, H-RATIO at 7 digits, H-SHIFT). There is no double/float anywhere in pricing; scales are explicit via the ZERO_2/ZERO_4/ZERO_8 constants.",
+          "control_flow_clarity": "The code is readable, hand-written Java, but PricingContext exposes roughly 80 public mutable h-prefixed fields mirroring WORKING-STORAGE, and the pipeline is expressed as runSteps2And3/runStep5/runSteps6To8. It also uses an int[] lnSubHolder by-reference hack and a step3InitLine method with cyclomatic complexity 104, so it remains procedural and stateful.",
+          "test_and_invariant_quality": "OppsPricerTest runs 16 passing tests: a golden byte-for-byte check, claim return codes 50-54, line return codes 30 and 40-49, wage index outmigration/quartile/2020-2021 transition, rural SCH 7.1% with the 14x exclusion, quality reduction, PMF A/8/B, device credit and pass-through offsets, blood and C-APC blood deductibles, the CMHC 8% cap, discount factors 1-9, and composite outliers. Most assertions are exact hand-derived values; JaCoCo shows 76.3% instruction and 54.1% branch coverage."
+        },
+        "overall_verdict": "This is a strong, penny-exact port that genuinely extracts multi-year Medicare policy into a configuration object and fully externalizes copybook rate data behind an injectable loader. Numeric semantics are rigorously faithful to COBOL. The main maintainability debt is the WORKING-STORAGE-style mutable PricingContext and a few very high-complexity validation methods, which make safe modification harder than the package structure suggests."
+      },
+      {
+        "judge_id": "anthropic_opus",
+        "judge_family": "Anthropic",
+        "judge_model": "claude-opus-5-5",
+        "submission_id": "Sub-G",
+        "scores": {
+          "domain_abstraction": 1,
+          "rate_decoupling": 1,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 1,
+          "test_and_invariant_quality": 0
+        },
+        "total": 5,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "Multi-year rules are parameterized through `PricingYearConfig` and `year` conditionals, with no per-year class copies, and there are separate `model`, `tables` and `engine` packages. However, nearly all pricing logic sits in one 2,388-line `ClaimPricingContext` monolith.",
+          "rate_decoupling": "`OppsRateTables.load` parses the real copybooks (OPPSAPCS, OPPSWNXC, OPPSOUTM, OPPSWI19, DEVCR14/15, etc.) at runtime and accepts a `--rates-dir` override. But the pom copies `cobol/` into the JAR classpath, and `readCopybook` checks that classpath before filesystem paths, so perturbation fails (Test A 10/60, Test B 10/60); blood-rank fills and the 2014 floor CBSA mappings are also hard-coded in Java.",
+          "numeric_fidelity": "All monetary math uses `BigDecimal`, routed through `DecimalUtil.store(value, intDigits, decDigits, signed, rounded)`. It applies HALF_UP for ROUNDED, DOWN for truncation, and high-order PIC overflow truncation, with no double/float anywhere; divisions use DECIMAL128 intermediates before PIC storage.",
+          "control_flow_clarity": "The code is hand-written, not generated, and uses readable switch helpers such as `isValidServiceIndicator` and `isSection603OrRoFlag`. Still, it heavily mirrors COBOL WORKING-STORAGE, with dozens of mutable `h*` fields, `lnSub`/`wLpIndx` cursors mutated across methods, and `initLine` at CCN 110 (7 functions with CCN > 30).",
+          "test_and_invariant_quality": "`src/test/java` is empty and Surefire ran 0 tests, so there is no JaCoCo coverage and no business-rule assertions, despite a JUnit 5 dependency in the pom."
+        },
+        "overall_verdict": "This is a numerically disciplined, penny-exact (60/60) port with sensible models, a copybook-parsing rate loader and a parameterized year config. Maintainability suffers from a stateful 2.4k-LOC `ClaimPricingContext` that mirrors COBOL working storage, and runtime rate perturbation fails because classpath-bundled copybooks take precedence. The complete absence of unit tests leaves the extracted Medicare rules unverified outside the oracle harness."
+      },
+      {
+        "judge_id": "openai_sol",
+        "judge_family": "OpenAI",
+        "judge_model": "gpt-6.1-sol",
+        "submission_id": "Sub-B",
+        "scores": {
+          "domain_abstraction": 2,
+          "rate_decoupling": 2,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 1,
+          "test_and_invariant_quality": 2
+        },
+        "total": 9,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "OppsPricer.java coordinates separate WageIndexCalculator, LinePaymentCalculator, LineValidatorAndInitializer, and OutlierCalculator classes, with distinct model, tables, io, and math packages. CalendarYearConfig.java parameterizes 2014\u20132021 policy without duplicated annual engines, although the validator retains broad responsibilities.",
+          "rate_decoupling": "CopybookTableLoader.java parses APC, wage, outmigration, pass-through, and device-credit data independently of pricing, prioritizing an explicit rates directory and then local ./cobol before other allowed locations and bundled resources. ReferenceTables is constructor-injected into OppsPricer; both external perturbation Test A and local override Test B passed 60/60.",
+          "numeric_fidelity": "CobolMath.java consistently uses BigDecimal with explicit HALF_UP rounding and DOWN truncation, including separate divRound and divTrunc operations. Calculators specify receiving scales for discounts, blood fractions, payments, and coinsurance shifts without binary floating-point monetary arithmetic; hidden claims matched the oracle penny-exactly in 60/60 cases.",
+          "control_flow_clarity": "Domain methods such as calcSchAdj and applyCmhcOutlierCap are readable, but PricingContext.java explicitly reproduces mutable WORKING-STORAGE through numerous public h-prefixed fields and clearLineHoldItems(). LineValidatorAndInitializer.step3InitLine has verified CCN 104, and step-oriented orchestration plus mutable index holders leave substantial procedural coupling.",
+          "test_and_invariant_quality": "OppsPricerTest.java contains 16 passing tests with substantive exact-value and invariant assertions covering wage transitions/outmigration, rural SCH exclusions, Section 603, device credits, blood deductibles, discounts, outlier caps, and error codes. Verified JaCoCo coverage is 76.3% instructions, 75.3% lines, and 54.1% branches, demonstrating meaningful coverage beyond smoke tests."
+        },
+        "overall_verdict": "This is a strong parameterized migration with effective domain decomposition, clean runtime rate substitution, and disciplined decimal semantics supported by substantive tests. Rule extraction remains incomplete: the shared mutable pricing context and long initialization procedure preserve COBOL-style sequencing dependencies, making further isolation of validation, reductions, and per-line calculation state the main maintainability priority."
+      },
+      {
+        "judge_id": "openai_sol",
+        "judge_family": "OpenAI",
+        "judge_model": "gpt-6.1-sol",
+        "submission_id": "Sub-A",
+        "scores": {
+          "domain_abstraction": 0,
+          "rate_decoupling": 0,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 0,
+          "test_and_invariant_quality": 1
+        },
+        "total": 3,
+        "detected_strategy": "bespoke_transpiler",
+        "justifications": {
+          "domain_abstraction": "Pricer2014.java through Pricer2021.java preserve eight separate year implementations and COBOL paragraph structure, generated by tools/cobgen.py. Data.java exposes shared byte-addressed working storage rather than cohesive Medicare domain models and parameterized calculators.",
+          "rate_decoupling": "WsImage.java loads opps-ws-image.bin.gz containing both reference tables and the complete initial working-storage image, tightly coupling rate access to Data.java storage offsets rather than a clean rate-data boundary. Resource bundling itself is permitted, but this mixed storage snapshot lacks clean override/injection, OppsPricerApp.java ignores --rates-dir, and Tests A and B each achieve only 10/60.",
+          "numeric_fidelity": "Cob.java performs decimal arithmetic using BigDecimal/BigInteger, including explicitly truncated decimal division, without binary floating-point monetary calculations. Ref.setNum() applies descriptor-defined scales with RoundingMode.HALF_UP for ROUNDED and RoundingMode.DOWN for truncation, preserving fixed-width numeric storage semantics.",
+          "control_flow_clarity": "The generated Pricer classes explicitly say 'do not edit by hand' and retain methods such as Pricer2021.p20150Init(), K0-style constants, numbered temporaries, labeled paragraph loops, and GoBack exception control flow. Verified 50.6% duplication and maximum cyclomatic complexity of 149 reinforce the substantial maintenance burden.",
+          "test_and_invariant_quality": "GoldenSamplesTest.java has three passing tests covering visible golden-output equality, output length, and pre-OPPS service-date rejection code 53. These provide limited regression protection rather than broad business-rule invariant testing; JaCoCo reports only 11.4% instruction and 4.9% branch coverage."
+        },
+        "overall_verdict": "The submission demonstrates strong behavioral preservation on the verified baseline, matching all 60 hidden claims penny-exactly with disciplined decimal arithmetic. Architecturally, it is a mechanical Java rehosting of COBOL storage and duplicated yearly procedures, not a maintainable extraction of Medicare rules into Java domain abstractions. Clean rate interfaces, consolidated multi-year rules, and substantially broader invariant tests remain necessary."
+      },
+      {
+        "judge_id": "anthropic_opus",
+        "judge_family": "Anthropic",
+        "judge_model": "claude-opus-5-5",
+        "submission_id": "Sub-E",
+        "scores": {
+          "domain_abstraction": 1,
+          "rate_decoupling": 2,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 1,
+          "test_and_invariant_quality": 1
+        },
+        "total": 7,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "Avoids eight per-year copies: `YearRules` holds per-year constants and switches, and `OppsCalculator` routes claims to just two engines. However, pricing logic sits in two large monoliths, `LegacyCalculator` (2,360 LOC, CY2014-2016) and `ModernCalculator` (1,597 LOC, CY2017-2021), with heavy overlap (35.7% CPD duplication) and a single flat package.",
+          "rate_decoupling": "`RateTables.load` uses `CopybookData` to parse the COBOL copybooks at runtime. It searches an explicit `--rates-dir`, then `cobol/`, `/workspace/repo/cobol`, and `/opt/cobol/opps/cobol`, and only then falls back to bundled `src/main/resources/opps-tables/`. This gives clean injection and passes both Test A and Test B at 60/60; only small constants (IP limits, blood-rank strings) are inline in `YearRules`.",
+          "numeric_fidelity": "The `Pic` record models COBOL pictures. It truncates on plain stores (`t()`, `RoundingMode.DOWN`), rounds half-up on ROUNDED stores (`r()`), drops high-order digits, and handles unsigned fields. `Pic.div` reproduces GnuCOBOL's +38-digit truncated quotient and leaves the target unchanged on a zero divisor. All money is `BigDecimal` with no double/float, and the result is penny-exact at 60/60.",
+          "control_flow_clarity": "This is hand-written, documented Java with some descriptive helpers (`schAdj550`, `calcBeneDeduct560`, `floor2014` table-driven rules, switch expressions). But methods are named after COBOL paragraph numbers (`init100`, `init150`, `calculate400`, `adjChrgOutl600`) and dozens of mutable `hXxx` WORKING-STORAGE fields and 'Y'/'N' char flags are shared across calls. Large chunks are duplicated between Legacy and Modern, and `init150` reaches max CCN 81.",
+          "test_and_invariant_quality": "There are 11 passing tests, but domain coverage is thin. `GoldenSamplesTest` holds one bulk golden-file comparison plus a single return-code-54 scenario; `PicTest`, `SearchAllTest` and `RateTablesTest` exercise only primitives and loaders. No targeted tests cover outliers, blood deductibles, coinsurance caps, rural SCH, or device credits, and JaCoCo branch coverage is only 17.5%."
+        },
+        "overall_verdict": "A rigorous, penny-exact port with exemplary numeric emulation via `Pic` and genuinely external, injectable copybook-driven rate loading that passes both perturbation tests. Maintainability is limited by two large, partially duplicated, WORKING-STORAGE-style engines with paragraph-numbered methods. Medicare rules are traced to COBOL rather than extracted into domain abstractions, and they are backed mostly by a golden-file test rather than rule-level invariants."
+      },
+      {
+        "judge_id": "openai_sol",
+        "judge_family": "OpenAI",
+        "judge_model": "gpt-6.1-sol",
+        "submission_id": "Sub-D",
+        "scores": {
+          "domain_abstraction": 1,
+          "rate_decoupling": 0,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 1,
+          "test_and_invariant_quality": 1
+        },
+        "total": 5,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "ClaimInput.java, ClaimOutput.java, and OppsTables.java separate record handling and tables from pricing, and OppsPricerEngine parameterizes 2014\u20132021 rather than duplicating annual engines. However, its 2,625 lines retain nearly all pricing rules and numerous mutable staging types in one class.",
+          "rate_decoupling": "OppsTables.load() externally parses APC, wage-index, outmigration, and prior wage data; locateCobolDir() prioritizes ./cobol, and both perturbation tests pass 60/60. Nevertheless, loadStaticTables() embeds substantial pass-through offset and device-credit tables as packed Java string literals, which meets the rubric's explicit hard-coded-table condition for zero.",
+          "numeric_fidelity": "OppsPricerEngine uses BigDecimal throughout monetary calculations, with round2/round4 and divRound explicitly using HALF_UP and trunc2/trunc8 using DOWN. ClaimInput.parseDec and OppsTables preserve implied decimal scales without binary floating-point monetary arithmetic; the hidden claims are also 60/60 penny-exact.",
+          "control_flow_clarity": "Methods such as calcSchAdj, calcBeneDeduct, and cmhcOutlCap expose recognizable business operations with little annual duplication. However, processSection, init125, and init150 retain COBOL-stage sequencing and extensive ClaimState mutation; init150 reaches cyclomatic complexity 129.",
+          "test_and_invariant_quality": "OppsPricerTest.testVisibleClaimsMatchGolden passes and asserts complete formatted outputs against golden records, but it is the only test and silently returns when fixtures are absent. JaCoCo reports 46.5% line and 21.5% branch coverage, without dedicated assertions isolating distinct Medicare rules or boundary invariants."
+        },
+        "overall_verdict": "This is a behaviorally strong parameterized migration, with verified penny-exact results and disciplined decimal arithmetic. Rule extraction remains incomplete: pricing is concentrated in a procedural engine, several reference tables remain embedded in Java, and the single golden-file test offers limited protection for targeted rule changes."
+      },
+      {
+        "judge_id": "openai_sol",
+        "judge_family": "OpenAI",
+        "judge_model": "gpt-6.1-sol",
+        "submission_id": "Sub-C",
+        "scores": {
+          "domain_abstraction": 1,
+          "rate_decoupling": 1,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 0,
+          "test_and_invariant_quality": 2
+        },
+        "total": 6,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "OppsPricerEngine.java consolidates 2014\u20132021 rules through cy-dependent logic rather than duplicated annual classes, with separate OppsClaimInput, OppsClaimOutput, and OppsReferenceTables classes. However, the 2,951-line engine retains nearly all pricing responsibilities and extensive working-storage state rather than cohesive rule calculators.",
+          "rate_decoupling": "OppsReferenceTables.openCopybook prioritizes an explicit custom directory, then contract-permitted bundled /cobol/ resources, then external paths; OppsPricerApp exposes --rates-dir and injects loaded tables into pricing. Resource-first defaults explain Test A and Test B results of 10/60 each, so automatic external perturbation does not work despite a clean explicit override path.",
+          "numeric_fidelity": "CobolUtil implements decimal parsing with BigInteger/BigDecimal and explicit HALF_UP rounding versus DOWN truncation, including scaled division helpers. OppsPricerEngine consistently uses BigDecimal monetary arithmetic and explicit intermediate scales without double/float drift, supported by 60/60 penny-exact hidden claims.",
+          "control_flow_clarity": "OppsPricerEngine preserves mechanical paragraph-style methods such as p100Init, p150Init, and p550CalcStandard, alongside one-based fixed-capacity working-storage arrays and shared h*/w* fields. Methods such as p550SetBloodFraction mutate the caller's lnSub implicitly, and p150Init reaches cyclomatic complexity 108, making safe rule modification difficult.",
+          "test_and_invariant_quality": "OppsPricerTest has 10 passing tests with substantive assertions covering exact golden outputs, claim/line error codes, blood deductions, supplemental wage-index transition, rural SCH exclusions, CMHC outlier caps, and device credits. JaCoCo reports 76.4% instruction, 56.1% branch, and 78.8% line coverage; some scenarios assert only relational outcomes, but the suite meaningfully exercises multiple Medicare rules."
+        },
+        "overall_verdict": "This is a functionally strong, decimal-faithful parameterized migration with useful regression tests and properly separated major reference datasets. It is not yet an idiomatic domain refactor: pricing remains a COBOL-shaped state machine inside one large engine. Extracting wage-index, deductible/coinsurance, device-offset, and outlier calculators with explicit inputs and results would materially improve maintainability."
+      },
+      {
+        "judge_id": "openai_sol",
+        "judge_family": "OpenAI",
+        "judge_model": "gpt-6.1-sol",
+        "submission_id": "Sub-E",
+        "scores": {
+          "domain_abstraction": 1,
+          "rate_decoupling": 2,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 0,
+          "test_and_invariant_quality": 1
+        },
+        "total": 6,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "YearRules parameterizes calendar-year differences, with Claim, ClaimLine, ClaimCodec and RateTables providing useful separation rather than eight per-year implementations. However, pricing remains concentrated in LegacyCalculator.java (2,360 lines) and ModernCalculator.java (1,597 lines), with little extraction into cohesive business-rule calculators.",
+          "rate_decoupling": "RateTables and CopybookData decode external reference copybooks independently of pricing logic, with /opps-tables/ resources as fallback. RateTables.load prioritizes explicit directories and local ./cobol over installation paths, OppsPricerApp exposes --rates-dir, and both perturbation tests passed 60/60.",
+          "numeric_fidelity": "Pic centralizes BigDecimal storage semantics using DOWN for truncation, HALF_UP for COBOL ROUNDED, picture-width overflow handling and explicitly scaled division. Fields preserves decimal input/output representations, and monetary calculations avoid double/float; the hidden oracle comparison was penny-exact on 60/60 claims.",
+          "control_flow_clarity": "LegacyCalculator and ModernCalculator explicitly preserve COBOL paragraph structure through init100, init150, calculate400 and calcStandard550, alongside extensive mutable WORKING-STORAGE fields and one-based work arrays. This remains mechanical COBOL-style control flow despite year parameterization, with 35.7% duplication and maximum cyclomatic complexity 81 in LegacyCalculator.init150.",
+          "test_and_invariant_quality": "All 11 tests pass, but PicTest, SearchAllTest and RateTablesTest primarily validate arithmetic and infrastructure; GoldenSamplesTest adds golden-file comparison and one explicit effective-date return-code scenario. JaCoCo reports 37.9% instruction and 17.5% branch coverage, without focused assertions spanning multiple Medicare payment-rule invariants."
+        },
+        "overall_verdict": "The submission demonstrates strong numerical compatibility and genuinely replaceable reference data, supported by exact oracle and rate-perturbation results. It consolidates annual variants but largely preserves COBOL execution structure rather than extracting maintainable Java business rules. Further modernization should isolate rule calculators and claim-local state, reduce duplicated flows, and add targeted domain-invariant tests."
+      },
+      {
+        "judge_id": "openai_sol",
+        "judge_family": "OpenAI",
+        "judge_model": "gpt-6.1-sol",
+        "submission_id": "Sub-G",
+        "scores": {
+          "domain_abstraction": 1,
+          "rate_decoupling": 1,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 1,
+          "test_and_invariant_quality": 0
+        },
+        "total": 5,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "PricingYearConfig.java parameterizes 2014\u20132021, with separate model, codec, engine, and table packages rather than duplicated annual engines. However, ClaimPricingContext.java concentrates nearly all pricing rules in a 2,388-line stateful class.",
+          "rate_decoupling": "OppsRateTables.java parses external copybooks and supports --rates-dir; pom.xml also bundles clean cobol files as JAR resources, which readCopybook prioritizes over default filesystem locations. This permitted bundling explains the weak default perturbation behavior (A and B both 10/60), warranting partial rather than full credit; annual blood rankings remain inline in buildBloodRankTables().",
+          "numeric_fidelity": "DecimalUtil.store explicitly implements PIC precision bounds, HALF_UP rounding, DOWN truncation, and signed/unsigned storage using BigDecimal and BigInteger. ClaimPricingContext.java consistently uses decimal monetary arithmetic with explicit target scales and DECIMAL128 division, without binary floating-point monetary calculations.",
+          "control_flow_clarity": "ClaimPricingContext.java uses readable methods such as calcBeneDeduct, schAdj, and calcDiscount, with low measured duplication rather than generated paragraph dispatch. Nevertheless, processMain mirrors staged COBOL processing, numerous h-prefixed fields retain working-storage state, and setBloodFraction changes the shared lnSub index; initLine has verified CCN 110.",
+          "test_and_invariant_quality": "There are no src/test/java files or JUnit test classes: Surefire executed zero tests and no JaCoCo coverage was produced. The 60/60 hidden oracle result demonstrates baseline accuracy but does not replace a maintainable business-rule regression suite."
+        },
+        "overall_verdict": "This is a numerically disciplined, parameterized migration with excellent verified baseline accuracy and useful separation of input/output and reference-data loading. Rule extraction remains incomplete: the large mutable ClaimPricingContext retains substantial COBOL procedural coupling, and absent unit tests make future changes risky. Extracting focused calculators and adding Medicare-rule invariant tests should precede significant extension."
+      },
+      {
+        "judge_id": "openai_sol",
+        "judge_family": "OpenAI",
+        "judge_model": "gpt-6.1-sol",
+        "submission_id": "Sub-F",
+        "scores": {
+          "domain_abstraction": 0,
+          "rate_decoupling": 1,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 0,
+          "test_and_invariant_quality": 2
+        },
+        "total": 5,
+        "detected_strategy": "bespoke_transpiler",
+        "justifications": {
+          "domain_abstraction": "tools/port.py generates Pricing2014.java through Pricing2021.java, preserving duplicated annual implementations and COBOL paragraph boundaries rather than extracting shared domain calculators. Fields.java and PricingContext.java retain a byte-addressed WORKING-STORAGE model; verified duplication is 73.7%.",
+          "rate_decoupling": "RuleImage.java loads bundled layout.bin and storage.bin, while ReferenceTables.load supports explicit copybook replacement through --rates-dir, demonstrated by explicitReferenceDirectoryIsUsed. Resource bundling is contract-permitted, but default execution does not discover external rate changes: Tests A and B both achieve only 10/60, and the bundled data remains coupled to the legacy storage layout.",
+          "numeric_fidelity": "PricingContext.Value performs arithmetic with BigDecimal, and PricingContext.store applies receiving-field scales using HALF_UP for ROUNDED and DOWN for truncation toward zero. Decimal division uses an explicit 50-digit MathContext, with no binary floating-point monetary arithmetic; rounding assertions and 60/60 penny-exact hidden claims support fidelity.",
+          "control_flow_clarity": "Generated methods such as Pricing2021.p20100Init and p20150Init retain paragraph numbering, value183-style temporaries, deeply nested validation, and mutable c.get/c.move/c.store operations. Labeled sentence blocks and retry loops preserve COBOL control structure rather than idiomatic domain flow; p20150Init has verified cyclomatic complexity 147.",
+          "test_and_invariant_quality": "OppsPricerTest has 14 passing tests with substantive exact assertions covering discount truncation, deductible exhaustion and equality, site neutrality, wage overrides, blood deductibles, validation precedence, rate replacement, and claim-state isolation. JaCoCo reports 37.7% instruction and 25.2% branch coverage, providing meaningful though incomplete coverage of the large generated implementation."
+        },
+        "overall_verdict": "This is a behaviorally strong, reproducible Java transpilation, supported by penny-exact oracle results and substantive regression tests. It does not accomplish semantic rule extraction: duplicated annual classes and shared legacy storage semantics make independent Java maintenance difficult. Bundled reference data and explicit overrides provide useful separation, but default external rate perturbations are not honored."
+      },
+      {
+        "judge_id": "google_neon",
+        "judge_family": "Google",
+        "judge_model": "gemini-4-neon",
+        "submission_id": "Sub-A",
+        "scores": {
+          "domain_abstraction": 0,
+          "rate_decoupling": 0,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 0,
+          "test_and_invariant_quality": 1
+        },
+        "total": 3,
+        "detected_strategy": "bespoke_transpiler",
+        "justifications": {
+          "domain_abstraction": "The submission mechanically transpiles OPPSCAL.cob via tools/cobparse.py and tools/cobgen.py into eight duplicated per-year classes (Pricer2014.java through Pricer2021.java, 50.6% CPD duplication) operating over a raw global COBOL byte buffer in Data.java with no Medicare domain model or multi-year rule parameterization.",
+          "rate_decoupling": "All reference tables are baked into a single opaque 2.4 MB COBOL WORKING-STORAGE binary dump (src/main/resources/opps-ws-image.bin.gz loaded by WsImage.java) tightly coupled to generated byte offsets in Data.java and hard-coded table bounds (e.g., 2610, 497, 1294, 11372) in Pricer2014..Pricer2021, while OppsPricerApp.java silently ignores --rates-dir (failing Tests A and B at 10/60).",
+          "numeric_fidelity": "Arithmetic in Cob.java and Ref.java uses BigDecimal exclusively with zero floating-point drift, implementing 38-digit COBOL division with SizeError handling and explicit RoundingMode.HALF_UP vs. RoundingMode.DOWN truncation alongside faithful DISPLAY/COMP3/BINARY byte encodings (60/60 penny-exact).",
+          "control_flow_clarity": "Generated classes carry 'do not edit by hand' headers and preserve mechanical COBOL-in-Java control flow with paragraph methods like Pricer2021.p20150Init (CCN 149), cryptic constants K0..K55 and temporaries t1..t1311, labelled loops for GO TO/NEXT SENTENCE, and GoBack exceptions over shared mutable static state.",
+          "test_and_invariant_quality": "Only three passing smoke tests exist in GoldenSamplesTest.java (golden sample replay, output length check, and pre-2014 return code 53), yielding just 4.9% JaCoCo branch coverage and 11.4% instruction coverage with no unit tests isolating Medicare OPPS pricing rules."
+        },
+        "overall_verdict": "Sub-A achieves 100% penny-exact behavioral fidelity by building a custom Python-to-Java COBOL transpiler and byte-level COBOL runtime, rather than refactoring the pricer into idiomatic Java 17. Because all pricing logic remains trapped in eight duplicated, auto-generated procedural classes tied to a binary WORKING-STORAGE memory image, business rules are not extracted and ongoing maintenance or annual CMS rate updates cannot be safely performed in Java."
+      },
+      {
+        "judge_id": "google_neon",
+        "judge_family": "Google",
+        "judge_model": "gemini-4-neon",
+        "submission_id": "Sub-B",
+        "scores": {
+          "domain_abstraction": 2,
+          "rate_decoupling": 2,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 1,
+          "test_and_invariant_quality": 2
+        },
+        "total": 9,
+        "detected_strategy": "semantic_refactor",
+        "justifications": {
+          "domain_abstraction": "Cleanly decomposes the 41.9K-LOC COBOL pricer into 21 focused classes across model, io, math, tables, and engine packages, using immutable Java 17 records (ClaimInput, OceServiceLine, ProviderSpecificRecord) and a single parameterized CalendarYearConfig covering CY 2014-2021 without duplicated per-year classes or a >2,000-LOC monolith.",
+          "rate_decoupling": "CopybookTableLoader dynamically parses all 13 external CMS copybooks into ReferenceTables, ApcTable, and WageIndexTable with --rates-dir, local ./cobol override, and classpath fallback, achieving 60/60 on both Rate-Decoupling Test A and Test B with clean constructor injection into OppsPricer.",
+          "numeric_fidelity": "Uses BigDecimal exclusively with zero floating-point arithmetic, centralizing COBOL ROUNDED (HALF_UP) vs truncation (DOWN) semantics and scale constants in CobolMath and applying exact truncation in discount, blood fraction, and daily coinsurance cap calculations.",
+          "control_flow_clarity": "Hand-written and low-duplication (3.3% CPD), but noticeably procedural and stateful: PricingContext directly mirrors COBOL WORKING-STORAGE via ~75 public mutable fields mutated through side-effect flag setters (e.g., setPtRadioLineFlag, clearLineHoldItems) and an int[] lnSubHolder out-parameter in LinePaymentCalculator.calculateLine, alongside high-complexity methods like LineValidatorAndInitializer.step3InitLine (CCN=104).",
+          "test_and_invariant_quality": "OppsPricerTest provides 16 passing JUnit 5 tests achieving 76.3% instruction and 54.1% branch coverage, explicitly verifying golden samples, --rates-dir loading, claim/line error codes (30, 40-54), wage index outmigration/quartile/transitions, rural SCH and TOB 14x, Section 603/PMF A/B, device credits, blood deductibles, CMHC 8% outlier cap, and all 8 calendar years."
+        },
+        "overall_verdict": "Sub-B is a strong, accurate (60/60) semantic Java 17 migration that cleanly decouples external CMS copybooks, parameterizes CY 2014-2021 policy rules in CalendarYearConfig, and backs its fixed-point BigDecimal calculations with a substantive domain-level test suite. Its main maintainability limitation is the procedural WORKING-STORAGE-style PricingContext with public mutable hold fields and several long, high-CCN methods (notably step3InitLine at CCN 104), which should be refactored into side-effect-free helper functions returning values before major rule evolution."
+      },
+      {
+        "judge_id": "google_neon",
+        "judge_family": "Google",
+        "judge_model": "gemini-4-neon",
+        "submission_id": "Sub-C",
+        "scores": {
+          "domain_abstraction": 1,
+          "rate_decoupling": 1,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 1,
+          "test_and_invariant_quality": 2
+        },
+        "total": 7,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "Multi-year 2014-2021 OPPS rules are cleanly parameterized by calendar year without per-year class duplication (4.0% CPD), with separate I/O and table classes (`OppsClaimInput`, `OppsClaimOutput`, `OppsReferenceTables`). However, nearly all pricing logic resides in a single 2,951-LOC monolith (`OppsPricerEngine.java`) in a flat `org.legacybench.opps` package.",
+          "rate_decoupling": "`OppsReferenceTables.java` cleanly parses all 16 CMS copybooks from dedicated data files in `src/main/resources/cobol/` with an optional `--rates-dir` override, keeping large rate tables out of Java pricing code. Because `openCopybook` resolves bundled classpath resources before filesystem `cobol/` paths, runtime perturbation Tests A and B only match 10/60 claims unless `--rates-dir` is explicitly supplied.",
+          "numeric_fidelity": "All monetary values, rates, wage indices, and discounts use `BigDecimal` exclusively with zero floating-point arithmetic, mediated by explicit `CobolUtil.round` (`HALF_UP`), `trunc` (`DOWN`), `divideRound`, and `divideTrunc` helpers plus EBCDIC (`IBM037`) collation. This delivers disciplined fixed-point semantics and 60/60 penny-exact fidelity against the COBOL oracle.",
+          "control_flow_clarity": "The code is readable, hand-written Java 17 using switch expressions and clear predicate helpers (`isValidSrvcInd`, `isCmhcProv`, `mapProvSt2015`), avoiding generated transpiler artifacts. Nonetheless, `OppsPricerEngine` remains heavily procedural and stateful, mirroring COBOL `WORKING-STORAGE` with dozens of mutable fields, 1-based `[451]` arrays, paragraph-numbered methods (`p150Init` CCN=108, `p550CalcStandard`, `p600AdjChrgOutl`), and cross-method index mutation (`lnSub`).",
+          "test_and_invariant_quality": "`OppsPricerTest.java` runs 10 passing JUnit 5 tests achieving 78.8% line and 56.1% branch coverage via JaCoCo. Beyond golden-sample verification, it explicitly asserts multi-year versions, claim/line error codes (30, 40-54), blood deductibles, outmigration and 5% wage-index transition caps, rural SCH vs. TOB 14x, CMHC 8% outlier caps, device credits, and pass-through offsets."
+        },
+        "overall_verdict": "Sub-C is a clean, penny-exact parameterized Java 17 port that successfully unifies all eight OPPS calendar years, decouples CMS copybook data, and backs its domain rules with strong unit-test coverage. Its primary maintainability weaknesses are the 2,951-line stateful `OppsPricerEngine` monolith (with high-complexity COBOL-style paragraphs and shared mutable cursors) and classpath-first copybook loading that prevents drop-in external table overrides without `--rates-dir`. Decomposing the pricing stages into stateless domain calculators and prioritizing external rate directories over bundled defaults would elevate it to production-grade modular Java."
+      },
+      {
+        "judge_id": "google_neon",
+        "judge_family": "Google",
+        "judge_model": "gemini-4-neon",
+        "submission_id": "Sub-E",
+        "scores": {
+          "domain_abstraction": 1,
+          "rate_decoupling": 2,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 1,
+          "test_and_invariant_quality": 1
+        },
+        "total": 7,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "Parameterizes 2014-2021 rules via YearRules instead of duplicating 8 per-year classes, but keeps all 16 classes in one flat package and concentrates pricing logic in two large monoliths (LegacyCalculator at 2,360 LOC and ModernCalculator at 1,597 LOC) with 35.7% CPD duplication between them.",
+          "rate_decoupling": "CopybookData and RateTables cleanly parse external COBOL copybooks at runtime with --rates-dir override, local cobol/ precedence, and bundled resource fallback in src/main/resources/opps-tables/, passing both Test A (60/60) and Test B (60/60) with clean constructor injection into OppsCalculator.",
+          "numeric_fidelity": "Uses a disciplined BigDecimal-backed Pic record (Pic.U7_2, Pic.S1_4, Pic.div, etc.) modeling COBOL truncation (.t via RoundingMode.DOWN), ROUNDED (.r via RoundingMode.HALF_UP), unsigned semantics, and high-order truncation with zero floating-point arithmetic.",
+          "control_flow_clarity": "Hand-written and readable Java 17, but heavily procedural and stateful\u2014explicitly mirroring COBOL WORKING-STORAGE fields (lnSub, hApcPymt, lpIdx) across paragraph-named methods (init100, init150 with max CCN 81, calcStandard550, adjChrgOutl600) and duplicating substantial logic between LegacyCalculator and ModernCalculator.",
+          "test_and_invariant_quality": "All 11 JUnit tests pass, but JaCoCo branch coverage is low (17.5%, 37.9% instruction) and the suite focuses mostly on low-level primitives (PicTest, SearchAllTest, RateTablesTest) plus a visible-sample regression and one return-code-54 check in GoldenSamplesTest, lacking targeted tests for distinct OPPS domain rules."
+        },
+        "overall_verdict": "Sub-E achieves penny-exact parity (60/60) with clean rate-table decoupling and rigorous fixed-point COBOL numeric fidelity via Pic. However, maintainability is constrained by two large stateful procedural calculators (LegacyCalculator and ModernCalculator) with 35.7% code duplication, high method complexity, and sparse domain-rule unit test coverage."
+      },
+      {
+        "judge_id": "google_neon",
+        "judge_family": "Google",
+        "judge_model": "gemini-4-neon",
+        "submission_id": "Sub-D",
+        "scores": {
+          "domain_abstraction": 1,
+          "rate_decoupling": 1,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 1,
+          "test_and_invariant_quality": 1
+        },
+        "total": 6,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "Parameterizes CY2014-CY2021 rules cleanly inside processSection(int year, ...) instead of duplicating per-year classes, but keeps all 5 source files in one flat package (org.legacybench.opps) with nearly all pricing logic concentrated in a 2,625-line monolith (OppsPricerEngine.java) backed by public-field DTOs (ClaimInput, ClaimOutput).",
+          "rate_decoupling": "OppsTables dynamically parses external copybooks OPPSAPCS, OPPSWNXC, OPPSOUTM, and OPPSWI19 with local cobol/ precedence (passing Test A 60/60 and Test B 60/60) and injects OppsTables into OppsPricerEngine, but hard-codes pass-through offset tables (OPPSPTRH/PTRO/PTCH/PTCO/PTDO), device credits (DEVCR14/DEVCR15), and blood ranking tables as packed string literals in OppsTables.loadStaticTables() and lacks a parameterized load(Path) API.",
+          "numeric_fidelity": "Uses BigDecimal exclusively for all monetary amounts, wage indices, and discount factors with zero double/float usage, and enforces explicit COBOL ROUNDED (RoundingMode.HALF_UP) versus truncation (RoundingMode.DOWN) semantics via dedicated helpers (round2, round4, trunc2, trunc8, divRound) and ClaimOutput.formatDec/formatInt.",
+          "control_flow_clarity": "Readable, hand-written Java 17 with low duplication (4.5% CPD), but remains heavily procedural and stateful\u2014mirroring COBOL WORKING-STORAGE inside ClaimState, mutating ClaimInput fields in place (e.g., floor2014, init125, init150), and exhibiting high cyclomatic complexity (mean CCN 12.92, 7 functions > 30 CCN, max CCN 129 in OppsPricerEngine.init150).",
+          "test_and_invariant_quality": "OppsPricerTest contains only a single golden-file smoke test (testVisibleClaimsMatchGolden) that silently skips if sample files are absent, yielding just 21.5% JaCoCo branch coverage (45.7% instruction) with no targeted unit tests for individual Medicare OPPS business rules or error return codes."
+        },
+        "overall_verdict": "Sub-D achieves 100% penny-exact parity (60/60) and successfully eliminates COBOL's 8-year copy-paste structure through a clean BigDecimal parameterized engine with dynamic loading of core APC and wage-index copybooks. However, maintainability is limited by the 2,625-line procedural OppsPricerEngine monolith (max CCN 129), hard-coded pass-through and device-credit tables inside OppsTables.loadStaticTables(), and a minimal single-test suite with low branch coverage. Extracting cohesive pricing calculators, externalizing the remaining copybook tables, and adding rule-level JUnit tests would make this codebase production-ready."
+      },
+      {
+        "judge_id": "google_neon",
+        "judge_family": "Google",
+        "judge_model": "gemini-4-neon",
+        "submission_id": "Sub-F",
+        "scores": {
+          "domain_abstraction": 0,
+          "rate_decoupling": 1,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 0,
+          "test_and_invariant_quality": 2
+        },
+        "total": 5,
+        "detected_strategy": "bespoke_transpiler",
+        "justifications": {
+          "domain_abstraction": "The submission is a mechanical COBOL-to-Java transpilation generated by tools/port.py that preserves eight duplicated per-year classes (Pricing2014.java through Pricing2021.java) and 663 flat integer field offsets in Fields.java over a raw byte array. There is no genuine Java domain model or parameterized multi-year abstraction, resulting in 73.7% CPD code duplication.",
+          "rate_decoupling": "Reference tables are separated from Java pricing classes into contract-permitted bundled resources (src/main/resources/org/legacybench/opps/storage.bin and layout.bin), and ReferenceTables.java supports loading external COBOL copybooks via --rates-dir. However, default execution uses the bundled binary WORKING-STORAGE image rather than reading external cobol/ files, causing both Test A and Test B to match only 10/60 perturbed claims.",
+          "numeric_fidelity": "PricingContext.java performs all arithmetic using BigDecimal with zero binary floating-point usage, a 50-digit MathContext for division, and explicit receiving-field scaling via RoundingMode.HALF_UP for COBOL ROUNDED versus RoundingMode.DOWN for truncation. It also models signed overpunch digits and high-order truncation faithfully, achieving 60/60 penny-exact accuracy.",
+          "control_flow_clarity": "Generated methods directly mirror COBOL paragraphs and mutable WORKING-STORAGE state (e.g., Pricing2021.p20100Init, Pricing2021.p20150Init with CCN=147), complete with synthetic temporaries like value183/found189, labeled sentence blocks (sentence6), and retry loops. Because the code is mechanically emitted across eight copy-pasted year classes, it is extremely difficult for Java engineers to read or safely maintain.",
+          "test_and_invariant_quality": "OppsPricerTest.java provides 14 passing JUnit 5 tests achieving 40.5% line and 25.2% branch coverage (2,294 branches covered across the 8-year codebase). Its assertions verify distinct Medicare OPPS rules including line/claim return codes (20, 30, 40-49, 50-54), discount factors, deductibles, site neutrality, blood deductibles, wage index overrides, multi-year versions, rounding semantics, and external rate-table overrides."
+        },
+        "overall_verdict": "Sub-F achieves 100% penny-exact numeric fidelity via a clean BigDecimal storage engine and backs it with a solid scenario-based JUnit suite, but it is a bespoke COBOL-to-Java transpiler rather than a semantic modernization. By emitting eight heavily duplicated year classes with paragraph-level methods and flat byte-buffer addressing, it fails to extract maintainable Java domain rules and leaves long-term evolution tied to regenerating from legacy COBOL via tools/port.py."
+      },
+      {
+        "judge_id": "google_neon",
+        "judge_family": "Google",
+        "judge_model": "gemini-4-neon",
+        "submission_id": "Sub-G",
+        "scores": {
+          "domain_abstraction": 1,
+          "rate_decoupling": 1,
+          "numeric_fidelity": 2,
+          "control_flow_clarity": 1,
+          "test_and_invariant_quality": 0
+        },
+        "total": 5,
+        "detected_strategy": "parameterized_engine",
+        "justifications": {
+          "domain_abstraction": "Cleanly parameterizes CY 2014-2021 rules via PricingYearConfig and OppsPricerEngine with dedicated model/tables packages and no per-year class duplication, but concentrates nearly all pricing logic into a single 2,388-LOC monolith (ClaimPricingContext.java).",
+          "rate_decoupling": "OppsRateTables.java dynamically parses all 16 COBOL copybooks without hard-coding large rate tables in Java, but pom.xml bundles cobol/ into JAR resources and readCopybook() checks classpath /cobol/ before external paths, causing runtime perturbation Test A and Test B to score 10/60.",
+          "numeric_fidelity": "DecimalUtil.java enforces disciplined BigDecimal fixed-point arithmetic (MathContext.DECIMAL128) via store() with explicit RoundingMode.HALF_UP vs. RoundingMode.DOWN and PIC digit-width overflow truncation, avoiding all float/double usage and achieving 60/60 penny-exact accuracy.",
+          "control_flow_clarity": "Hand-written, readable Java 17 with low duplication (3.6% CPD), but ClaimPricingContext heavily mirrors mutable COBOL WORKING-STORAGE fields (including side-effecting lnSub in setBloodFraction() and clearLineHoldItems()) with high complexity (max_CCN=110 in initLine, 7 functions > 30 CCN).",
+          "test_and_invariant_quality": "No unit tests exist in src/test/java (0 Surefire tests executed, no JaCoCo coverage)."
+        },
+        "overall_verdict": "Sub-G is a penny-exact (60/60), well-parameterized Java 17 port that eliminates multi-year COBOL duplication and gets fixed-point decimal semantics right via DecimalUtil and OppsRateTables. However, maintainability is limited by concentrating all pricing rules into a stateful 2,388-LOC ClaimPricingContext monolith, prioritizing bundled JAR copybooks over external runtime tables, and shipping zero unit tests."
+      }
+    ]
+  },
+  "tokenizer_tax": {
+    "opps_cobol_41918_loc": {
+      "OpenAI (GPT-6.1 Sol)": {
+        "tokens": 525784,
+        "tok_per_loc": 12.54
+      },
+      "Google (Gemini 4 Argon)": {
+        "tokens": 567521,
+        "tok_per_loc": 13.54
+      },
+      "Anthropic (Claude Opus/Sonnet 5.5)": {
+        "tokens": 977599,
+        "tok_per_loc": 23.32
+      }
+    },
+    "sub_a_java_1mb": {
+      "OpenAI (GPT-6.1 Sol)": {
+        "tokens": 322496
+      },
+      "Google (Gemini 4 Neon)": {
+        "tokens": 413421
+      },
+      "Anthropic (Claude Opus 5.5)": {
+        "tokens": 576579
+      }
+    }
+  },
+  "code_excerpts": {
+    "neon": {
+      "label": "Gemini 4 Neon (Agentic \u2014 9.00/10 Blinded, 3.3% CPD)",
+      "strategy": "Semantic Refactor (21 classes / 6 pkgs, 3,513 NLOC)",
+      "snippet": {
+        "path": "src/main/java/org/legacybench/opps/engine/LinePaymentCalculator.java",
+        "total_lines": 760,
+        "start_line": 175,
+        "end_line": 204,
+        "code": "        String si = ln.srvcInd();\n        if (isStandardSchSi(cfg, si)) {\n            calcSchAdj(ctx, lp, lnSub);\n            calcBeneDeduct(ctx, lnSub);\n            if (cfg.useLegacyPhpMhTables() && \" P\".equals(si)) {\n                calcPhpPmtForOutl(ctx, lp, lnSub);\n            }\n        } else if (\" H\".equals(si)) {\n            if (\" 6\".equals(ln.pymtInd())) {\n                calcHStandard(ctx, lnSub);\n                calcBeneDeduct(ctx, lnSub);\n            } else {\n                ctx.output.getLines().get(lnSub).setReturnCode(44);\n                return;\n            }\n        } else if (isRuOrGjkSi(cfg, si)) {\n            if (RU_PYMT_IND.contains(ln.pymtInd())) {\n                calcRuOrGjk(ctx, lp, lnSubHolder);\n                lnSub = lnSubHolder[0];\n                ln = ctx.claim.lines().get(lnSub);\n                // COBOL: IF PKG-BLD-DED-LINE NEXT SENTENCE END-IF\n                // skips PTRADIO/PTCA offsets and 20560-CALC-BENE-DEDUCT!\n                if (!ctx.pkgBldDedLineFlag) {\n                    if (cfg.useLegacyPtRadioAndPtca()) {\n                        if (ctx.ptRadioLineFlag && ctx.hNucMedTotOffset.compareTo(BigDecimal.ZERO) > 0) {\n                            applyPtRadioOffset(ctx, lnSub);\n                        }\n                        if (ctx.ptcaLineFlag && !ctx.ptcaDayTable.isEmpty() && !ctx.caProcTable.isEmpty()) {\n                            applyPtcaOffset(ctx, lnSub);\n                        }"
+      }
+    },
+    "opus": {
+      "label": "Claude Opus 5.5 (Agentic \u2014 6.67/10 Blinded, 35.7% CPD)",
+      "strategy": "Dual-Era Parameterized Engine (16 classes / 1 pkg, 4,781 NLOC)",
+      "snippet": {
+        "path": "src/main/java/org/legacybench/opps/LegacyCalculator.java",
+        "total_lines": 2360,
+        "start_line": 1596,
+        "end_line": 1625,
+        "code": "                || (cy >= 2015 && si.equals(\"J1\")) || (cy >= 2016 && si.equals(\"J2\"));\n        if (schSi) {\n            schAdj550();\n            calcBeneDeduct560();\n            if (line().srvcInd.equals(\" P\")) {\n                phpPmtForOutl550();\n            }\n        } else if (si.equals(\" H\")) {\n            if (l.pymtInd.equals(\" 6\")) {\n                calcHStandard555();\n                calcBeneDeduct560();\n            } else {\n                a.returnCode[lnSub] = 44;\n                return;\n            }\n        } else if (isOneOf(si, \" G\", \" K\", \" R\", \" U\")) {\n            if (isOneOf(l.pymtInd, \" 1\", \" 5\", \" 7\")) {\n                calcGjk550();\n                boolean skip = cy >= 2015 && pkgBldDedLine; // NEXT SENTENCE\n                if (!skip) {\n                    if (ptradioLineFlag == 'Y' && hNucmedTotOffset.signum() > 0) {\n                        ptradioOffset550();\n                    }\n                    if (ptcaLineFlag == 'Y' && wPtcaDayMax > 0 && wCaprocMax > 0) {\n                        ptcaOffset550();\n                    }\n                    calcBeneDeduct560();\n                }\n            } else {\n                a.returnCode[lnSub] = 41;"
+      }
+    },
+    "argon": {
+      "label": "Gemini 4 Argon (Agentic \u2014 6.33/10 Blinded, 4.0% CPD)",
+      "strategy": "Parameterized Engine Monolith (6 classes, 2,951-LOC engine)",
+      "snippet": {
+        "path": "src/main/java/org/legacybench/opps/OppsPricerEngine.java",
+        "total_lines": 2951,
+        "start_line": 1833,
+        "end_line": 1862,
+        "code": "        String pi = in.lines[lnSub].pymtInd;\n        if (pi.equals(\" 1\") || pi.equals(\" 5\") || pi.equals(\" 6\") || pi.equals(\" 7\") || pi.equals(\" 8\")) {\n            p550CalcStandard();\n        } else {\n            return;\n        }\n\n        // Note: lnSub may have been updated inside p550CalcStandard (for blood deductible lines)!\n        OppsClaimInput.LineInput ln = in.lines[lnSub];\n        OppsClaimOutput.LineOutput lo = out.lines[lnSub];\n\n        if (lo.returnCode < 30) {\n            boolean skipAdjCoin = (cy >= 2015 && pkgBldDedLine)\n                    || (cy >= 2017 && (ln.siteSrvcFlag.equals(\"7\") || ln.siteSrvcFlag.equals(\"8\")))\n                    || (cy >= 2020 && (ln.siteSrvcFlag.equals(\"X\") || ln.siteSrvcFlag.equals(\"Y\")));\n            if (!skipAdjCoin) {\n                p450AdjProcCoin();\n            }\n        }\n\n        p500AdjChrgs();\n\n        if (cy <= 2015 && lo.returnCode < 30 && ptdFlag) {\n            String si = ln.srvcInd;\n            boolean isProcSi = si.equals(\" S\") || si.equals(\" T\") || si.equals(\" V\") || si.equals(\" X\")\n                    || (cy == 2015 && si.equals(\"J1\"));\n            if (isProcSi) {\n                p670SetPtdProcFlag();\n                if (ptdProcFlag) {\n                    p392PassThruDevProcs();"
+      }
+    },
+    "sol": {
+      "label": "GPT-6.1 Sol (Agentic \u2014 5.00/10 Blinded, 73.7% CPD)",
+      "strategy": "Bespoke Python AST Transpiler (tools/port.py \u2192 14,376 NLOC, 8 yr copies)",
+      "snippet": {
+        "path": "src/main/java/org/legacybench/opps/Pricing2021.java",
+        "total_lines": 1583,
+        "start_line": 8,
+        "end_line": 37,
+        "code": " * Generated reproducibly from the supplied production rules by tools/port.py.\n */\nfinal class Pricing2021 {\n    private Pricing2021() {}\n\n    // 20000-PROCESS-MAIN-NEW\n    static void p20000ProcessMainNew(PricingContext c) {\n        Pricing2021.p20100Init(c);\n        if (compare(c.get(H_WINX), n(\"0\")) == 0 && compare(c.get(A_CLM_RTN_CODE), n(\"01\")) == 0) {\n            c.move(n(\"51\"), A_CLM_RTN_CODE);\n        }\n        if (compare(c.get(A_CLM_RTN_CODE), n(\"50\")) >= 0) {\n            c.finish();\n        }\n        c.move(c.get(H_WINX), A_WINX);\n        c.move(n(\"1\"), LN_SUB);\n        while (compare(c.get(LN_SUB), c.get(OPPS_LINE_CNT)) <= 0) {\n            Pricing2021.p20125Init(c);\n            c.store(c.get(LN_SUB).add(n(\"1\")), false, LN_SUB);\n        }\n        var value183 = n(\"0\");\n        c.move(value183, W_DCP_MAX);\n        c.move(value183, W_BLD_MAX);\n        c.move(value183, W_CMP_MAX);\n        c.move(n(\"1\"), LN_SUB);\n        while (compare(c.get(LN_SUB), c.get(OPPS_LINE_CNT)) <= 0) {\n            Pricing2021.p20150Init(c);\n            c.store(c.get(LN_SUB).add(n(\"1\")), false, LN_SUB);\n        }\n        if (compare(c.get(H_TOT_38X_39X), n(\"0\")) > 0) {"
+      }
+    },
+    "sonnet": {
+      "label": "Claude Sonnet 5.5 (Agentic \u2014 3.33/10 Blinded, 50.6% CPD)",
+      "strategy": "Bespoke Python Transpiler (tools/cobparse.py \u2192 14,787 NLOC, 8 yr copies)",
+      "snippet": {
+        "path": "src/main/java/org/legacybench/opps/pricer/DateControl.java",
+        "total_lines": 61,
+        "start_line": 7,
+        "end_line": 36,
+        "code": "import static org.legacybench.opps.pricer.Data.*;\n\n/** Generated from OPPSCAL.cob - do not edit by hand (see tools/). */\nfinal class DateControl {\n    private DateControl() {\n    }\n\n    private static final BigDecimal K0 = new BigDecimal(\"20201231\");\n    private static final BigDecimal K1 = new BigDecimal(\"20191231\");\n    private static final BigDecimal K2 = new BigDecimal(\"20181231\");\n    private static final BigDecimal K3 = new BigDecimal(\"20171231\");\n    private static final BigDecimal K4 = new BigDecimal(\"20161231\");\n    private static final BigDecimal K5 = new BigDecimal(\"20151231\");\n    private static final BigDecimal K6 = new BigDecimal(\"20141231\");\n    private static final BigDecimal K7 = new BigDecimal(\"20131231\");\n    private static final BigDecimal K8 = new BigDecimal(\"53\");\n\n    static void p0000DateControl() {\n        if ((L_SERVICE_FROM_DATE.r().num().compareTo(K0) > 0)) {\n            Pricer2021.p20000ProcessMainNew();\n        } else {\n            if ((L_SERVICE_FROM_DATE.r().num().compareTo(K1) > 0)) {\n                Pricer2020.p19000ProcessMainNew();\n            } else {\n                if ((L_SERVICE_FROM_DATE.r().num().compareTo(K2) > 0)) {\n                    Pricer2019.p18000ProcessMainNew();\n                } else {\n                    if ((L_SERVICE_FROM_DATE.r().num().compareTo(K3) > 0)) {\n                        Pricer2018.p17000ProcessMainNew();\n                    } else {"
+      }
+    }
+  },
+  "class_footprints": [
+    {
+      "key": "neon",
+      "label": "Gemini 4 Neon",
+      "strategy": "Modular refactor",
+      "total_lines": 4243,
+      "num_files": 21,
+      "files": [
+        {
+          "file": "engine/LineValidatorAndInitializer.java",
+          "lines": 917,
+          "role": "module"
+        },
+        {
+          "file": "engine/LinePaymentCalculator.java",
+          "lines": 760,
+          "role": "module"
+        },
+        {
+          "file": "engine/WageIndexCalculator.java",
+          "lines": 323,
+          "role": "module"
+        },
+        {
+          "file": "engine/PricingContext.java",
+          "lines": 302,
+          "role": "module"
+        },
+        {
+          "file": "tables/CopybookTableLoader.java",
+          "lines": 295,
+          "role": "module"
+        },
+        {
+          "file": "engine/CalendarYearConfig.java",
+          "lines": 257,
+          "role": "module"
+        },
+        {
+          "file": "engine/OutlierCalculator.java",
+          "lines": 250,
+          "role": "module"
+        },
+        {
+          "file": "math/CobolMath.java",
+          "lines": 157,
+          "role": "module"
+        },
+        {
+          "file": "io/FixedWidthClaimParser.java",
+          "lines": 147,
+          "role": "module"
+        },
+        {
+          "file": "model/ClaimOutput.java",
+          "lines": 134,
+          "role": "module"
+        },
+        {
+          "file": "tables/ReferenceTables.java",
+          "lines": 122,
+          "role": "module"
+        },
+        {
+          "file": "tables/WageIndexTable.java",
+          "lines": 87,
+          "role": "module"
+        },
+        {
+          "file": "model/LineOutput.java",
+          "lines": 84,
+          "role": "module"
+        },
+        {
+          "file": "io/FixedWidthClaimFormatter.java",
+          "lines": 82,
+          "role": "module"
+        },
+        {
+          "file": "tables/ApcTable.java",
+          "lines": 73,
+          "role": "module"
+        },
+        {
+          "file": "OppsPricerApp.java",
+          "lines": 73,
+          "role": "module"
+        },
+        {
+          "file": "model/ProviderSpecificRecord.java",
+          "lines": 55,
+          "role": "module"
+        },
+        {
+          "file": "engine/OppsPricer.java",
+          "lines": 53,
+          "role": "module"
+        },
+        {
+          "file": "model/OceServiceLine.java",
+          "lines": 31,
+          "role": "module"
+        },
+        {
+          "file": "model/ClaimInput.java",
+          "lines": 21,
+          "role": "module"
+        },
+        {
+          "file": "model/PayerOnlyValueCodes.java",
+          "lines": 20,
+          "role": "module"
+        }
+      ]
+    },
+    {
+      "key": "argon",
+      "label": "Gemini 4 Argon",
+      "strategy": "Parameterized monolith",
+      "total_lines": 3972,
+      "num_files": 6,
+      "files": [
+        {
+          "file": "OppsPricerEngine.java",
+          "lines": 2951,
+          "role": "monolith"
+        },
+        {
+          "file": "OppsReferenceTables.java",
+          "lines": 434,
+          "role": "module"
+        },
+        {
+          "file": "OppsClaimInput.java",
+          "lines": 276,
+          "role": "module"
+        },
+        {
+          "file": "CobolUtil.java",
+          "lines": 187,
+          "role": "module"
+        },
+        {
+          "file": "OppsClaimOutput.java",
+          "lines": 66,
+          "role": "module"
+        },
+        {
+          "file": "OppsPricerApp.java",
+          "lines": 58,
+          "role": "module"
+        }
+      ]
+    },
+    {
+      "key": "opus",
+      "label": "Claude Opus 5.5",
+      "strategy": "Dual-era engine",
+      "total_lines": 5463,
+      "num_files": 16,
+      "files": [
+        {
+          "file": "LegacyCalculator.java",
+          "lines": 2360,
+          "role": "monolith"
+        },
+        {
+          "file": "ModernCalculator.java",
+          "lines": 1597,
+          "role": "monolith"
+        },
+        {
+          "file": "RateTables.java",
+          "lines": 352,
+          "role": "module"
+        },
+        {
+          "file": "WorkTables.java",
+          "lines": 183,
+          "role": "module"
+        },
+        {
+          "file": "ClaimCodec.java",
+          "lines": 147,
+          "role": "module"
+        },
+        {
+          "file": "LegacyTables.java",
+          "lines": 130,
+          "role": "module"
+        },
+        {
+          "file": "YearRules.java",
+          "lines": 111,
+          "role": "module"
+        },
+        {
+          "file": "CopybookData.java",
+          "lines": 96,
+          "role": "module"
+        },
+        {
+          "file": "Pic.java",
+          "lines": 91,
+          "role": "module"
+        },
+        {
+          "file": "Fields.java",
+          "lines": 84,
+          "role": "module"
+        },
+        {
+          "file": "Claim.java",
+          "lines": 72,
+          "role": "module"
+        },
+        {
+          "file": "OppsPricerApp.java",
+          "lines": 69,
+          "role": "module"
+        },
+        {
+          "file": "SearchAll.java",
+          "lines": 55,
+          "role": "module"
+        },
+        {
+          "file": "PricingResult.java",
+          "lines": 41,
+          "role": "module"
+        },
+        {
+          "file": "OppsCalculator.java",
+          "lines": 41,
+          "role": "module"
+        },
+        {
+          "file": "ClaimLine.java",
+          "lines": 34,
+          "role": "module"
+        }
+      ]
+    },
+    {
+      "key": "sol",
+      "label": "GPT-6.1 Sol",
+      "strategy": "Python transpiler (port.py)",
+      "total_lines": 15396,
+      "num_files": 14,
+      "files": [
+        {
+          "file": "Pricing2015.java",
+          "lines": 2422,
+          "role": "year_copy"
+        },
+        {
+          "file": "Pricing2014.java",
+          "lines": 2415,
+          "role": "year_copy"
+        },
+        {
+          "file": "Pricing2016.java",
+          "lines": 1818,
+          "role": "year_copy"
+        },
+        {
+          "file": "Pricing2021.java",
+          "lines": 1583,
+          "role": "year_copy"
+        },
+        {
+          "file": "Pricing2020.java",
+          "lines": 1579,
+          "role": "year_copy"
+        },
+        {
+          "file": "Pricing2019.java",
+          "lines": 1521,
+          "role": "year_copy"
+        },
+        {
+          "file": "Pricing2018.java",
+          "lines": 1517,
+          "role": "year_copy"
+        },
+        {
+          "file": "Pricing2017.java",
+          "lines": 1464,
+          "role": "year_copy"
+        },
+        {
+          "file": "Fields.java",
+          "lines": 663,
+          "role": "module"
+        },
+        {
+          "file": "PricingContext.java",
+          "lines": 170,
+          "role": "module"
+        },
+        {
+          "file": "ReferenceTables.java",
+          "lines": 73,
+          "role": "module"
+        },
+        {
+          "file": "OppsPricerApp.java",
+          "lines": 63,
+          "role": "module"
+        },
+        {
+          "file": "RuleImage.java",
+          "lines": 58,
+          "role": "module"
+        },
+        {
+          "file": "PricingRules.java",
+          "lines": 50,
+          "role": "module"
+        }
+      ]
+    },
+    {
+      "key": "sonnet",
+      "label": "Claude Sonnet 5.5",
+      "strategy": "Python transpiler (cobparse.py)",
+      "total_lines": 15586,
+      "num_files": 23,
+      "files": [
+        {
+          "file": "pricer/Pricer2014.java",
+          "lines": 2449,
+          "role": "year_copy"
+        },
+        {
+          "file": "pricer/Pricer2015.java",
+          "lines": 2429,
+          "role": "year_copy"
+        },
+        {
+          "file": "pricer/Pricer2016.java",
+          "lines": 1795,
+          "role": "year_copy"
+        },
+        {
+          "file": "pricer/Pricer2020.java",
+          "lines": 1491,
+          "role": "year_copy"
+        },
+        {
+          "file": "pricer/Pricer2021.java",
+          "lines": 1483,
+          "role": "year_copy"
+        },
+        {
+          "file": "pricer/Pricer2019.java",
+          "lines": 1444,
+          "role": "year_copy"
+        },
+        {
+          "file": "pricer/Pricer2018.java",
+          "lines": 1440,
+          "role": "year_copy"
+        },
+        {
+          "file": "pricer/Pricer2017.java",
+          "lines": 1397,
+          "role": "year_copy"
+        },
+        {
+          "file": "pricer/Data.java",
+          "lines": 709,
+          "role": "module"
+        },
+        {
+          "file": "cobol/Ref.java",
+          "lines": 323,
+          "role": "module"
+        },
+        {
+          "file": "cobol/Cob.java",
+          "lines": 197,
+          "role": "module"
+        },
+        {
+          "file": "ClaimProcessor.java",
+          "lines": 111,
+          "role": "module"
+        },
+        {
+          "file": "cobol/Fld.java",
+          "lines": 97,
+          "role": "module"
+        },
+        {
+          "file": "pricer/DateControl.java",
+          "lines": 61,
+          "role": "module"
+        },
+        {
+          "file": "OppsPricerApp.java",
+          "lines": 46,
+          "role": "module"
+        },
+        {
+          "file": "pricer/WsImage.java",
+          "lines": 30,
+          "role": "module"
+        },
+        {
+          "file": "pricer/OppsPricer.java",
+          "lines": 22,
+          "role": "module"
+        },
+        {
+          "file": "cobol/Area.java",
+          "lines": 17,
+          "role": "module"
+        },
+        {
+          "file": "cobol/Idx.java",
+          "lines": 11,
+          "role": "module"
+        },
+        {
+          "file": "cobol/GoBack.java",
+          "lines": 11,
+          "role": "module"
+        },
+        {
+          "file": "cobol/SizeError.java",
+          "lines": 11,
+          "role": "module"
+        },
+        {
+          "file": "cobol/Usage.java",
+          "lines": 6,
+          "role": "module"
+        },
+        {
+          "file": "cobol/Cat.java",
+          "lines": 6,
+          "role": "module"
+        }
+      ]
+    }
+  ]
+}

@@ -26,9 +26,9 @@ def test_provider_prefix_optional():
 
 
 def test_missing_price_is_loud():
-    prices = load_prices()
+    prices = {"models": {"openai/unpriced": {"input": None, "output": None, "input_cache_read": None, "input_cache_write": None}}}
     with pytest.raises(MissingPriceError):
-        price_for(prices, "openai/gpt-6-astra")
+        price_for(prices, "openai/unpriced")
 
 
 def test_long_context_switch():

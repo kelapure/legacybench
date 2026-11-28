@@ -56,9 +56,10 @@ PILOT_REPOS: dict[str, Stratum] = {
 }
 
 DEFAULT_LIMITS = {
-    # Caps chosen so the whole pilot fits in ~$200 at today's prices. Fable 5.1 is
-    # roughly 4x the per-token price of the other three; the per-model override
-    # lives in the workflow, these are the ceilings.
+    # Caps chosen so the whole pilot fits in ~$200 at today's prices. They were sized
+    # for Fable 5.1, roughly 4x the per-token price of the other three; Opus 5.5
+    # replaced it at 2x. The per-model override lives in the workflow; these are the
+    # ceilings.
     "single_shot": Limits(cost_usd=9.0, tokens=1_500_000, messages=4, time_s=5400),
     "agentic": Limits(cost_usd=5.0, tokens=2_000_000, messages=120, time_s=3600),
 }

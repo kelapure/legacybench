@@ -1,89 +1,75 @@
 """Sandbox scorer for Java version migrations.
 
-Collects evidence inside the task sandbox and hands it to gates.evaluate_gates.
-The reference copy of the repository is baked into the image at /opt/repos/<id>
-(read-only to the agent user), so test-file integrity is checked against the
-original rather than against anything the agent could have touched.
+Packs the agent's repository out of its sandbox and grades it in the separate
+`grader` container (grading.py), so nothing the agent left in its own container, such
+as artifacts in its Maven cache or a changed `.mvn/` directory outside the repository,
+takes part in grading. Each submission tarball is saved next to the logs, so
+scripts/rescore.py can grade it again on another machine.
 """
 
 from __future__ import annotations
 
 import json
+import os
+import re
+from pathlib import Path
 
 from inspect_ai.scorer import Score, Target, accuracy, scorer, stderr
 from inspect_ai.solver import TaskState
-from inspect_ai.util import sandbox
+from inspect_ai.util import SandboxEnvironment, sandbox
 
-from legacybench.scorers import gates
-
-REPO = "/workspace/repo"
-JACOCO = "org.jacoco:jacoco-maven-plugin:0.8.12"
+from legacybench.scorers import grading
 
 
-async def _sh(cmd: str, timeout: int) -> tuple[str, int]:
-    res = await sandbox().exec(["bash", "-lc", cmd], timeout=timeout)
-    return (res.stdout or "") + (res.stderr or ""), res.returncode
+class SandboxExecutor:
+    """grading.Executor over an Inspect sandbox; a timeout is a failed command, not a crash."""
+
+    def __init__(self, env: SandboxEnvironment) -> None:
+        self.env = env
+
+    async def sh(self, cmd: str, timeout: int) -> tuple[str, int]:
+        try:
+            res = await self.env.exec(["bash", "-lc", cmd], timeout=timeout)
+        except TimeoutError:
+            return f"[legacybench] command timed out after {timeout}s", 124
+        return (res.stdout or "") + (res.stderr or ""), res.returncode
+
+    async def write_bytes(self, path: str, data: bytes) -> None:
+        await self.env.write_file(path, data)
+
+
+def submissions_dir() -> Path:
+    explicit = os.environ.get("LEGACYBENCH_SUBMISSIONS_DIR")
+    return Path(explicit) if explicit else Path(os.environ.get("INSPECT_LOG_DIR", "logs")) / "submissions"
+
+
+def _slug(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9_.-]+", "_", s)
 
 
 @scorer(metrics=[accuracy(), stderr()])
 def migration_gates(build_timeout: int = 1800, test_timeout: int = 3600, run_coverage: bool = True):
     async def score(state: TaskState, target: Target) -> Score:
-        meta = state.metadata
-        target_java = int(meta.get("target_java", 17))
-        ref_dir = meta["image_dir"]
-        java_home = f"$JAVA{target_java}_HOME"
-        mvn = f"export JAVA_HOME={java_home}; export PATH=$JAVA_HOME/bin:$PATH; cd {REPO} && mvn -B -o"
+        # An agent that deleted the repository submits an empty one, which fails at
+        # unpacking: a model failure. Only a failure to pack is an infrastructure error.
+        out, rc = await SandboxExecutor(sandbox()).sh(f"mkdir -p {grading.REPO} && {grading.PACK_CMD}", 600)
+        if rc != 0:
+            raise RuntimeError(f"could not pack the submission: {out[-500:]}")
+        tarball = await sandbox().read_file(grading.SUBMISSION, text=False)
+        digest = grading.sha256(tarball)
+        dest = submissions_dir() / f"{_slug(str(state.sample_id))}__{_slug(str(state.model))}__e{state.epoch}__{digest[:12]}.tgz"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(tarball)
 
-        compile_log, _ = await _sh(f"{mvn} -q clean compile 2>&1; echo; mvn -B -o compile 2>&1 | tail -n 200", build_timeout)
-        test_log: str | None = None
-        if not gates.compilation_failed(compile_log) and "BUILD FAILURE" not in compile_log:
-            test_log, _ = await _sh(f"{mvn} test 2>&1", test_timeout)
-
-        before_out, _ = await _sh(f"cd {ref_dir} && find src/test -type f 2>/dev/null | sort | xargs -r sha256sum", 300)
-        after_out, _ = await _sh(f"cd {REPO} && find src/test -type f 2>/dev/null | sort | xargs -r sha256sum", 300)
-        tests_before = gates.parse_sha256sum(before_out)
-        tests_after = gates.parse_sha256sum(after_out)
-
-        od_out, _ = await _sh(
-            f"cd {REPO} && find . -path '*/target/classes/*' -name '*.class' | head -n 500 | "
-            "while read -r f; do od -An -tu1 -j6 -N2 \"$f\"; done",
-            300,
+        result = await grading.grade(
+            SandboxExecutor(sandbox("grader")),
+            tarball,
+            state.metadata,
+            build_timeout=build_timeout,
+            test_timeout=test_timeout,
+            run_coverage=run_coverage,
         )
-        majors = gates.parse_major_versions_from_od(od_out)
-
-        cov_after = None
-        if run_coverage and test_log and gates.build_success(test_log):
-            await _sh(f"{mvn} {JACOCO}:prepare-agent test {JACOCO}:report 2>&1 | tail -n 50", test_timeout)
-            xml_out, rc = await _sh(
-                f"cd {REPO} && for f in $(find . -path '*/target/site/jacoco*/jacoco.xml'); do cat \"$f\"; echo '<<<SPLIT>>>'; done",
-                120,
-            )
-            covered = missed = 0
-            for chunk in xml_out.split("<<<SPLIT>>>"):
-                chunk = chunk.strip()
-                if not chunk:
-                    continue
-                try:
-                    c, m = gates.parse_jacoco_xml(chunk)
-                except Exception:
-                    continue
-                covered += c
-                missed += m
-            cov_after = gates.line_percent(covered, missed)
-
-        result = gates.evaluate_gates(
-            compile_log=compile_log,
-            test_log=test_log,
-            baseline_tests_run=int(meta.get("baseline_tests_run", 0)),
-            class_majors=majors,
-            target_java=target_java,
-            cov_before=meta.get("baseline_cov_line_percent"),
-            cov_after=cov_after,
-            tests_before=tests_before,
-            tests_after=tests_after,
-            required=list(meta.get("required_gates", [])),
-            cov_floor_relative=float(meta.get("cov_floor_relative", -0.05)),
-        )
+        result["submission_path"] = str(dest)
         result["solver_store"] = {k: v for k, v in state.store.items() if k.startswith("single_shot.")}
         return Score(
             value=1.0 if result["passed"] else 0.0,

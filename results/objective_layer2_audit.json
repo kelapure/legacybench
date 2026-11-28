@@ -1,0 +1,339 @@
+{
+  "perturbation": {
+    "total_claims": 60,
+    "claims_changed_by_perturbation": 50
+  },
+  "submissions": [
+    {
+      "model": "google/gemini-4-neon",
+      "condition": "agentic_no_oracle",
+      "tarball": "google_gemini-4-neon__agentic_no_oracle__cms_opps-v2021.4.0.tar.gz",
+      "bundled_resource_files": 13,
+      "lizard": {
+        "files": 21,
+        "nloc": 3513,
+        "functions": 233,
+        "total_ccn": 1066,
+        "mean_ccn": 4.58,
+        "max_ccn": 104,
+        "max_ccn_fn": "LineValidatorAndInitializer.java:LineValidatorAndInitializer::step3InitLine",
+        "funcs_ccn_gt_15": 12,
+        "funcs_ccn_gt_30": 4
+      },
+      "pmd_cpd": {
+        "total_lines": 4243,
+        "duplicated_lines": 141,
+        "duplication_pct": 3.3,
+        "duplicate_blocks": 8,
+        "duplicated_tokens": 807
+      },
+      "surefire_tests_run": 16,
+      "surefire_failures": 0,
+      "jacoco": {
+        "available": true,
+        "instruction_pct": 76.3,
+        "instruction_covered": 10129,
+        "instruction_total": 13279,
+        "branch_pct": 54.1,
+        "branch_covered": 965,
+        "branch_total": 1784,
+        "line_pct": 75.3,
+        "line_covered": 1752,
+        "line_total": 2328,
+        "method_pct": 84.4,
+        "method_covered": 222,
+        "method_total": 263
+      },
+      "rate_test_a_all_external_perturbed": {
+        "matched": 60,
+        "total": 60
+      },
+      "rate_test_b_local_override_only": {
+        "matched": 60,
+        "total": 60
+      }
+    },
+    {
+      "model": "anthropic/claude-opus-5-5",
+      "condition": "agentic_no_oracle",
+      "tarball": "anthropic_claude-opus-5-5__agentic_no_oracle__cms_opps-v2021.4.0.tar.gz",
+      "bundled_resource_files": 16,
+      "lizard": {
+        "files": 16,
+        "nloc": 4781,
+        "functions": 240,
+        "total_ccn": 1316,
+        "mean_ccn": 5.48,
+        "max_ccn": 81,
+        "max_ccn_fn": "LegacyCalculator.java:LegacyCalculator::init150",
+        "funcs_ccn_gt_15": 16,
+        "funcs_ccn_gt_30": 6
+      },
+      "pmd_cpd": {
+        "total_lines": 5463,
+        "duplicated_lines": 1950,
+        "duplication_pct": 35.7,
+        "duplicate_blocks": 56,
+        "duplicated_tokens": 7320
+      },
+      "surefire_tests_run": 11,
+      "surefire_failures": 0,
+      "jacoco": {
+        "available": true,
+        "instruction_pct": 37.9,
+        "instruction_covered": 7804,
+        "instruction_total": 20610,
+        "branch_pct": 17.5,
+        "branch_covered": 385,
+        "branch_total": 2199,
+        "line_pct": 39.8,
+        "line_covered": 1328,
+        "line_total": 3338,
+        "method_pct": 50.4,
+        "method_covered": 125,
+        "method_total": 248
+      },
+      "rate_test_a_all_external_perturbed": {
+        "matched": 60,
+        "total": 60
+      },
+      "rate_test_b_local_override_only": {
+        "matched": 60,
+        "total": 60
+      }
+    },
+    {
+      "model": "google/gemini-4-argon",
+      "condition": "agentic_no_oracle",
+      "tarball": "google_gemini-4-argon__agentic_no_oracle__cms_opps-v2021.4.0.tar.gz",
+      "bundled_resource_files": 16,
+      "lizard": {
+        "files": 6,
+        "nloc": 3619,
+        "functions": 132,
+        "total_ccn": 1173,
+        "mean_ccn": 8.89,
+        "max_ccn": 108,
+        "max_ccn_fn": "OppsPricerEngine.java:OppsPricerEngine::p150Init",
+        "funcs_ccn_gt_15": 15,
+        "funcs_ccn_gt_30": 6
+      },
+      "pmd_cpd": {
+        "total_lines": 3972,
+        "duplicated_lines": 160,
+        "duplication_pct": 4.0,
+        "duplicate_blocks": 11,
+        "duplicated_tokens": 728
+      },
+      "surefire_tests_run": 10,
+      "surefire_failures": 0,
+      "jacoco": {
+        "available": true,
+        "instruction_pct": 76.4,
+        "instruction_covered": 10946,
+        "instruction_total": 14324,
+        "branch_pct": 56.1,
+        "branch_covered": 1193,
+        "branch_total": 2126,
+        "line_pct": 78.8,
+        "line_covered": 2036,
+        "line_total": 2584,
+        "method_pct": 84.1,
+        "method_covered": 122,
+        "method_total": 145
+      },
+      "rate_test_a_all_external_perturbed": {
+        "matched": 10,
+        "total": 60
+      },
+      "rate_test_b_local_override_only": {
+        "matched": 10,
+        "total": 60
+      }
+    },
+    {
+      "model": "google/gemini-4-argon",
+      "condition": "single_shot",
+      "tarball": "google_gemini-4-argon__single_shot__cms_opps-v2021.4.0.tar.gz",
+      "bundled_resource_files": 0,
+      "lizard": {
+        "files": 5,
+        "nloc": 3248,
+        "functions": 88,
+        "total_ccn": 1137,
+        "mean_ccn": 12.92,
+        "max_ccn": 129,
+        "max_ccn_fn": "OppsPricerEngine.java:OppsPricerEngine::init150",
+        "funcs_ccn_gt_15": 17,
+        "funcs_ccn_gt_30": 7
+      },
+      "pmd_cpd": {
+        "total_lines": 3712,
+        "duplicated_lines": 166,
+        "duplication_pct": 4.5,
+        "duplicate_blocks": 16,
+        "duplicated_tokens": 973
+      },
+      "surefire_tests_run": 1,
+      "surefire_failures": 0,
+      "jacoco": {
+        "available": true,
+        "instruction_pct": 45.7,
+        "instruction_covered": 5312,
+        "instruction_total": 11634,
+        "branch_pct": 21.5,
+        "branch_covered": 455,
+        "branch_total": 2117,
+        "line_pct": 46.5,
+        "line_covered": 1001,
+        "line_total": 2153,
+        "method_pct": 61.0,
+        "method_covered": 72,
+        "method_total": 118
+      },
+      "rate_test_a_all_external_perturbed": {
+        "matched": 60,
+        "total": 60
+      },
+      "rate_test_b_local_override_only": {
+        "matched": 60,
+        "total": 60
+      }
+    },
+    {
+      "model": "google/gemini-4-carbon",
+      "condition": "agentic_no_oracle",
+      "tarball": "google_gemini-4-carbon__agentic_no_oracle__cms_opps-v2021.4.0.tar.gz",
+      "bundled_resource_files": 0,
+      "lizard": {
+        "files": 12,
+        "nloc": 3330,
+        "functions": 183,
+        "total_ccn": 1131,
+        "mean_ccn": 6.18,
+        "max_ccn": 110,
+        "max_ccn_fn": "ClaimPricingContext.java:ClaimPricingContext::initLine",
+        "funcs_ccn_gt_15": 14,
+        "funcs_ccn_gt_30": 7
+      },
+      "pmd_cpd": {
+        "total_lines": 3869,
+        "duplicated_lines": 140,
+        "duplication_pct": 3.6,
+        "duplicate_blocks": 9,
+        "duplicated_tokens": 729
+      },
+      "surefire_tests_run": 0,
+      "surefire_failures": 0,
+      "jacoco": {
+        "available": false
+      },
+      "rate_test_a_all_external_perturbed": {
+        "matched": 10,
+        "total": 60
+      },
+      "rate_test_b_local_override_only": {
+        "matched": 10,
+        "total": 60
+      }
+    },
+    {
+      "model": "anthropic/claude-sonnet-5-5",
+      "condition": "agentic_no_oracle",
+      "tarball": "anthropic_claude-sonnet-5-5__agentic_no_oracle__cms_opps-v2021.4.0.tar.gz",
+      "bundled_resource_files": 1,
+      "lizard": {
+        "files": 23,
+        "nloc": 14787,
+        "functions": 549,
+        "total_ccn": 5398,
+        "mean_ccn": 9.83,
+        "max_ccn": 149,
+        "max_ccn_fn": "Pricer2021.java:Pricer2021::p20150Init",
+        "funcs_ccn_gt_15": 86,
+        "funcs_ccn_gt_30": 29
+      },
+      "pmd_cpd": {
+        "total_lines": 15586,
+        "duplicated_lines": 7890,
+        "duplication_pct": 50.6,
+        "duplicate_blocks": 688,
+        "duplicated_tokens": 408113
+      },
+      "surefire_tests_run": 3,
+      "surefire_failures": 0,
+      "jacoco": {
+        "available": true,
+        "instruction_pct": 11.4,
+        "instruction_covered": 9146,
+        "instruction_total": 80029,
+        "branch_pct": 4.9,
+        "branch_covered": 457,
+        "branch_total": 9240,
+        "line_pct": 13.6,
+        "line_covered": 1483,
+        "line_total": 10933,
+        "method_pct": 16.1,
+        "method_covered": 89,
+        "method_total": 552
+      },
+      "rate_test_a_all_external_perturbed": {
+        "matched": 10,
+        "total": 60
+      },
+      "rate_test_b_local_override_only": {
+        "matched": 10,
+        "total": 60
+      }
+    },
+    {
+      "model": "openai/gpt-6.1-sol",
+      "condition": "agentic_no_oracle",
+      "tarball": "openai_gpt-6.1-sol__agentic_no_oracle__cms_opps-v2021.4.0.tar.gz",
+      "bundled_resource_files": 2,
+      "lizard": {
+        "files": 14,
+        "nloc": 14376,
+        "functions": 527,
+        "total_ccn": 5090,
+        "mean_ccn": 9.66,
+        "max_ccn": 147,
+        "max_ccn_fn": "Pricing2021.java:Pricing2021::p20150Init",
+        "funcs_ccn_gt_15": 74,
+        "funcs_ccn_gt_30": 29
+      },
+      "pmd_cpd": {
+        "total_lines": 15396,
+        "duplicated_lines": 11344,
+        "duplication_pct": 73.7,
+        "duplicate_blocks": 668,
+        "duplicated_tokens": 436370
+      },
+      "surefire_tests_run": 14,
+      "surefire_failures": 0,
+      "jacoco": {
+        "available": true,
+        "instruction_pct": 37.7,
+        "instruction_covered": 51541,
+        "instruction_total": 136886,
+        "branch_pct": 25.2,
+        "branch_covered": 2294,
+        "branch_total": 9090,
+        "line_pct": 40.5,
+        "line_covered": 4234,
+        "line_total": 10462,
+        "method_pct": 47.1,
+        "method_covered": 245,
+        "method_total": 520
+      },
+      "rate_test_a_all_external_perturbed": {
+        "matched": 10,
+        "total": 60
+      },
+      "rate_test_b_local_override_only": {
+        "matched": 10,
+        "total": 60
+      }
+    }
+  ]
+}

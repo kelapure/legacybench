@@ -70,6 +70,11 @@ def cost_usd(
 
 
 def is_long_context(usage: dict[str, int | None], entry: dict[str, Any]) -> bool:
+    """Whether one request's input crosses the vendor's long-context threshold.
+
+    Vendors apply the threshold per request, so `usage` must be one call's usage,
+    never a sample's total (see billable_calls).
+    """
     lc = entry.get("long_context")
     if not lc:
         return False
@@ -120,6 +125,22 @@ def _usage_dict(u: Any) -> dict[str, int | None]:
     }
 
 
+def billable_calls(sample: Any) -> list[tuple[str, dict[str, int | None]]]:
+    """(model, usage) for each model call in the sample's events that reached a provider.
+
+    Cache reads are skipped: Inspect served them locally and nothing was billed.
+    """
+    calls = []
+    for ev in getattr(sample, "events", None) or []:
+        if getattr(ev, "event", None) != "model" or getattr(ev, "cache", None) == "read":
+            continue
+        usage = getattr(getattr(ev, "output", None), "usage", None)
+        if usage is None:
+            continue
+        calls.append((str(getattr(ev, "model", "")), _usage_dict(usage)))
+    return calls
+
+
 def ledger_for_sample(sample: Any, prices: dict[str, Any], *, arm: str, model: str) -> SampleLedger:
     """Build a ledger row from an Inspect EvalSample (or a duck-typed stand-in)."""
     meta = getattr(sample, "metadata", None) or {}
@@ -145,13 +166,30 @@ def ledger_for_sample(sample: Any, prices: dict[str, Any], *, arm: str, model: s
     usage_by_model = getattr(sample, "model_usage", None) or {}
     for mname, u in usage_by_model.items():
         ud = _usage_dict(u)
-        entry = price_for(prices, mname)
         row.input_tokens += ud.get("input_tokens") or 0
         row.cached_input_tokens += ud.get("input_tokens_cache_read") or 0
         row.cache_write_tokens += ud.get("input_tokens_cache_write") or 0
         row.output_tokens += ud.get("output_tokens") or 0
         row.reasoning_tokens += ud.get("reasoning_tokens") or 0
-        row.cost_usd += cost_usd(ud, entry, long_context=is_long_context(ud, entry))
+    calls = billable_calls(sample)
+    if calls:
+        # Dollars per call, so a long-context rate applies only to the requests that
+        # crossed the threshold.
+        call_tokens = 0
+        for mname, ud in calls:
+            entry = price_for(prices, mname)
+            row.cost_usd += cost_usd(ud, entry, long_context=is_long_context(ud, entry))
+            call_tokens += (ud.get("input_tokens") or 0) + (ud.get("output_tokens") or 0)
+        row.extra["cost_basis"] = "per_call"
+        total_tokens = row.input_tokens + row.output_tokens
+        if call_tokens != total_tokens:
+            row.extra["usage_mismatch_tokens"] = total_tokens - call_tokens
+    else:
+        # No per-call usage in the log: charge the totals at the base rate, because the
+        # per-request long-context rule cannot be evaluated on a sum.
+        for mname, u in usage_by_model.items():
+            row.cost_usd += cost_usd(_usage_dict(u), price_for(prices, mname))
+        row.extra["cost_basis"] = "sample_total_base_rate"
     for ev in getattr(sample, "events", None) or []:
         kind = getattr(ev, "event", None)
         wt = getattr(ev, "working_time", None) or 0.0
@@ -192,7 +230,7 @@ def register_costs_with_inspect(prices: dict[str, Any] | None = None) -> list[st
     Models with incomplete prices are skipped and returned so the caller can refuse
     to run them.
     """
-    from inspect_ai.model import ModelCost, set_model_cost
+    from inspect_ai.model import ModelCost, ModelInfo, get_model_info, set_model_cost, set_model_info
 
     prices = prices or load_prices()
     skipped = []
@@ -200,15 +238,23 @@ def register_costs_with_inspect(prices: dict[str, Any] | None = None) -> list[st
         if any(e.get(k) is None for k in ("input", "output", "input_cache_read", "input_cache_write")):
             skipped.append(name)
             continue
-        set_model_cost(
-            name,
-            ModelCost(
-                input=e["input"],
-                output=e["output"],
-                input_cache_write=e["input_cache_write"],
-                input_cache_read=e["input_cache_read"],
-            ),
+        cost = ModelCost(
+            input=e["input"],
+            output=e["output"],
+            input_cache_write=e["input_cache_write"],
+            input_cache_read=e["input_cache_read"],
         )
+        if get_model_info(name) is None:
+            set_model_info(
+                name,
+                ModelInfo(
+                    cost=cost,
+                    output_tokens=e.get("max_output_tokens_documented"),
+                    organization=e.get("vendor"),
+                ),
+            )
+        else:
+            set_model_cost(name, cost)
     return skipped
 
 
