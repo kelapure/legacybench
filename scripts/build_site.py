@@ -853,7 +853,7 @@ INDEX_HTML = """<!DOCTYPE html>
   </p>
 
   <footer>
-    <span>November 2026 &middot; 6 models across Google, Anthropic, and OpenAI &middot; 50,245 LOC CMS Medicare COBOL &middot; $77.00 total spend &middot; <a href="appendix.html">Data Appendix</a></span>
+    <span>November 2026 &middot; 6 models across Google, Anthropic, and OpenAI &middot; 50,245 LOC CMS Medicare COBOL &middot; $66.95 for published runs and judging &middot; <a href="appendix.html">Data Appendix</a></span>
   </footer>
 </article>
 
@@ -1798,7 +1798,7 @@ APPENDIX_HTML = """<!DOCTYPE html>
     Every verified run, static tool measurement, blind three-lab verdict, and replication command for the <a href="index.html">main article</a>. All numbers load directly from <code>results/master_dataset.json</code>.
   </p>
   <div class="byline">
-    November 2026 &middot; 24 Inspect AI runs &middot; 21 blind judge evaluations &middot; $77.00 total spend
+    November 2026 &middot; 24 Inspect AI runs ($54.03) &middot; 21 blind judge evaluations ($12.92) &middot; $66.95 for published runs and judging
   </div>
 
   <h2 id="runs">A1. All 24 Verified Benchmark Runs</h2>
@@ -1905,7 +1905,7 @@ APPENDIX_HTML = """<!DOCTYPE html>
         <tr><th>Item</th><th>Details</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>One seed per cell (N=1)</strong></td><td>We ran one seed per (model, mode, program) cell to stay within $77.00 total spend. All 6 models reached 60/60 on OPPS agentic mode and 118&ndash;119/119 on unseen fuzz claims.</td></tr>
+        <tr><td><strong>One seed per cell (N=1)</strong></td><td>We ran one seed per (model, mode, program) cell. The published runs and judging cost $66.95. All 6 models reached 60/60 on OPPS agentic mode and 118&ndash;119/119 on unseen fuzz claims.</td></tr>
         <tr><td><strong>Single-shot output ceilings</strong></td><td>Each model ran at its documented API cap: Argon 1M, Opus/Sonnet/Sol 128K, Neon 64K, Carbon 32K.</td></tr>
         <tr><td><strong>Wall-clock time limit</strong></td><td>Stage 2 (Google) used a 2700s (45m) limit, which stopped Carbon right after it deleted its test file. Stage 3 (Anthropic, OpenAI) used 3600s (60m); longest run was 33m 23s.</td></tr>
         <tr><td><strong>Raw COBOL comment lines</strong></td><td>We passed raw CMS COBOL files without stripping the 72.4% <code>*</code> comment lines. This pushed Claude single-shot input to 977.6K tokens.</td></tr>

@@ -216,7 +216,7 @@ def generate_tables() -> None:
         "",
         "| Item | Details |",
         "|---|---|",
-        "| **One run per cell (`N=1`)** | We ran one seed per `(model, mode, program)` cell to keep total spend at `$77.00`. All 6 models reached `60/60` on `OPPS` agentic mode and `118–119/119` on unseen fuzz claims. |",
+        "| **One run per cell (`N=1`)** | We ran one seed per `(model, mode, program)` cell. The published runs and judging cost `$66.95`. All 6 models reached `60/60` on `OPPS` agentic mode and `118–119/119` on unseen fuzz claims. |",
         "| **Different single-shot output limits** | Each model used its documented API output ceiling (`Argon 1M`, `Opus/Sonnet/Sol 128K`, `Neon 64K`, `Carbon 32K`). Table 1 lists every limit. |",
         "| **Time limit change between stages** | Stage 2 (`Google`) used a `2700s` (45-minute) limit. `Carbon` hit this limit right after deleting its test file. Stage 3 (`Anthropic`, `OpenAI`) used a `3600s` (60-minute) limit (longest run was `33m 23s`). |",
         "| **Unstripped COBOL comments** | `OPPSCAL.cob` contains `72.4%` `*` comment lines. We kept raw source files unchanged. This pushed Anthropic single-shot input to `977.6K` tokens and caused context overflow. |",

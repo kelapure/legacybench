@@ -12,7 +12,7 @@ The published benchmark report and appendix live at [rohitkelapure.com/legacyben
 
 ![LegacyBench: COBOL Hero Figure](results/figures/fig1_hero_legacybench.png)
 
-## Key findings (6 models, 3 labs, `$77.00` total spend)
+## Key findings (6 models, 3 labs, `$66.95` for published runs and judging)
 
 1. **Best models:** All 6 models matched `60/60` hidden `OPPS` claims in agentic mode without a COBOL compiler. Gemini 4 Argon is the only model that passed `OPPS` in single-shot mode (`$1.71`). GPT-6.1 Sol had the lowest agentic cost (`$1.15`, `13m 09s`). Gemini 4 Neon scored highest in blind code quality (`9.00/10`, `$5.33`).
 2. **Code quality:** Blind 3-lab quality scores (`Krippendorff's α = 0.935`) ranged from `3.33` (Claude Sonnet 5.5) to `9.00` (Neon). `PMD-CPD` duplication ranged from `3.3%` (Neon) to `73.7%` (Sol). `JaCoCo` line coverage ranged from `0.0%` (Gemini 4 Carbon) to `78.8%` (agentic Argon); an earlier 45-minute timeout stopped Carbon right after it deleted its test file. Only Neon and agentic Argon tested all 10 Medicare policy areas.
