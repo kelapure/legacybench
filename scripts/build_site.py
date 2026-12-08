@@ -508,10 +508,10 @@ INDEX_HTML = """<!DOCTYPE html>
     <li><strong>Two of 10 policy areas:</strong> <code>Claude Opus 5.5</code> reached 18% branch coverage, while <code>Claude Sonnet 5.5</code> reached 5%. Even blinded <code>Opus 5.5</code> flagged that its own submission lacked targeted domain tests.</li>
   </ul>
   <p>
-    <strong>Catch 2: Extracted rules stay useful only if your team can update rates and logic safely.</strong> We raised external Medicare rate files by 10% on disk to verify clean separation from pricing rules. Four of seven passing builds ignored those disk updates because bundled JAR files took priority.
+    <strong>Catch 2: Extracted rules stay useful only if your team can update rates and logic safely.</strong> We raised external Medicare rate files by 10% on disk to verify clean separation from pricing rules. In our audit's default run, four of seven passing builds priced from the rate copy bundled in their JAR, which <code>CONTRACT.md</code> allowed. Three of those four read the new rates when given the <code>--rates-dir</code> switch, which our prompt named, <code>CONTRACT.md</code> never specified, and our audit never passed. The fourth, <code>Sonnet 5.5</code>, accepts that switch and discards it.
   </p>
   <p>
-    Only <code>Neon</code>, <code>Opus 5.5</code>, and single-shot <code>Argon</code> passed all 60 updated claims. <code>Sol</code> and <code>Sonnet 5.5</code> buried extracted rules inside roughly 14,500 lines across eight copy-pasted yearly files.
+    Without a switch, only <code>Neon</code>, <code>Opus 5.5</code>, and single-shot <code>Argon</code> passed all 60 updated claims. <code>Sol</code> and <code>Sonnet 5.5</code> buried extracted rules inside roughly 14,500 lines across eight copy-pasted yearly files.
   </p>
   <p>
     Only <code>Gemini 4 Neon</code> isolated those rules into 21 small classes. Three rival AI labs scored all seven passing builds blindly and agreed almost identically. They gave <code>Neon</code> a unanimous 9 out of 10, though architects must still review its shared fields.
@@ -525,7 +525,7 @@ INDEX_HTML = """<!DOCTYPE html>
     <div class="viz-sub">Left: 5-criterion Harvey-ball rubric (0&ndash;2 mean; Math dimmed because all 7 scored 2.0 BigDecimal). Middle: +10% OPPSAPCS rate-override check and JaCoCo line/branch bullet. Right: Concentric zero-drift 3-lab blind scores (Krippendorff's &alpha; = 0.935).</div>
     <div id="chart-q2"></div>
     <figcaption>
-      <strong>Takeaway:</strong> Only Gemini 4 Neon earned full 2/2 marks on domain structure, external rate decoupling, fixed-point math, and unit tests simultaneously (unanimous 9/9/9). Four 10/60 rate-override scores occurred because bundled classpath resources took precedence over external filesystem files, not because rates were hard-coded in Java. Full blind verdicts and bias checks are in the <a href="appendix.html#blind">Appendix</a>.
+      <strong>Takeaway:</strong> Only Gemini 4 Neon earned full 2/2 marks on domain structure, external rate decoupling, fixed-point math, and unit tests simultaneously (unanimous 9/9/9). Four 10/60 rate-override scores occurred because, by default, those builds priced from rate data bundled in the JAR rather than the external <code>cobol/</code> files, not because rates were hard-coded in Java. Three of the four score 60/60 with the <code>--rates-dir</code> switch, which the audit never passed. <code>Sonnet 5.5</code> accepts that switch and discards it. The judges saw the default 10/60 results, so the rate-decoupling scores of agentic <code>Argon</code>, <code>Carbon</code>, and <code>Sol</code> may be one point low. Full blind verdicts and bias checks are in the <a href="appendix.html#blind">Appendix</a>.
     </figcaption>
   </figure>
 
@@ -846,7 +846,7 @@ INDEX_HTML = """<!DOCTYPE html>
     We ran each model once per program across the full benchmark. An earlier 45-minute timeout stopped <code>Gemini 4 Carbon</code> right after it deleted its test file.
   </p>
   <p>
-    <strong>Public reference code disclosure:</strong> CMS began publishing Java reference source JARs on CMS.gov in Q1 2021, so models carry prior familiarity with Medicare <code>OPPS</code>. Three forensic checks confirm models still translated <code>OPPSCAL.cob</code> directly. First, <code>Sol</code> and <code>Sonnet 5.5</code> wrote Python COBOL parsers (<code>port.py</code>, <code>cobparse.py</code>) generating 1,024 paragraph methods. Second, all seven passing builds formatted our custom <code>72 + 46&times;N</code> fixed-width output layout and kept COBOL <code>WORKING-STORAGE</code> structure. Third, three of seven builds (<code>Neon</code>, <code>Opus 5.5</code>, and single-shot <code>Argon</code>) parsed raw copybooks at runtime to pass all 60 unseen <code>+10%</code> rate claims, where 50 of 60 outputs changed.
+    <strong>Public reference code disclosure:</strong> CMS began publishing Java reference source JARs on CMS.gov in Q1 2021, so models carry prior familiarity with Medicare <code>OPPS</code>. Three forensic checks confirm models still translated <code>OPPSCAL.cob</code> directly. First, <code>Sol</code> and <code>Sonnet 5.5</code> wrote Python COBOL parsers (<code>port.py</code>, <code>cobparse.py</code>) generating 1,024 paragraph methods. Second, all seven passing builds formatted our custom <code>72 + 46&times;N</code> fixed-width output layout and kept COBOL <code>WORKING-STORAGE</code> structure. Third, three of seven builds (<code>Neon</code>, <code>Opus 5.5</code>, and single-shot <code>Argon</code>) read raw copybooks from disk at runtime by default to pass all 60 unseen <code>+10%</code> rate claims, where 50 of 60 outputs changed.
   </p>
   <p>
     <strong>Scope boundary:</strong> This study tested standalone batch COBOL programs up to 41,918 lines, not multi-million-line estates wired across <code>CICS</code>, <code>JCL</code>, <code>DB2</code>, SQL stored procedures, and <code>.NET</code> services. Mixed enterprise estates also require Stage 0 call-graph slicing, stored-procedure extraction, and cross-service integration tests. You can inspect all 24 run logs, blind reviews, and Docker scripts in the <a href="appendix.html">Appendix</a>.
@@ -1277,7 +1277,7 @@ INDEX_HTML = """<!DOCTYPE html>
       }, `· ${js.anthropic_opus}/${js.openai_sol}/${js.google_neon}`));
 
       rowG.addEventListener("mouseenter", e => {
-        const rateNote = ratePass ? "60/60 (reads external rate files)" : "10/60 (bundled resources override external files)";
+        const rateNote = ratePass ? "60/60 (reads external rate files)" : "10/60 by default (prices from bundled rates)";
         showTip(e, `<strong>${mShort} (${condTag})</strong> · ${r.submission_id}<br/>Judges (Opus/Sol/Neon): <strong>${js.anthropic_opus} / ${js.openai_sol} / ${js.google_neon}</strong> (Mean ${r.consensus_mean.toFixed(2)})<br/><span class="t-mono">Rate override: ${rateNote}<br/>PMD-CPD: ${om.pmd_cpd_duplication_pct.toFixed(1)}% · JaCoCo: ${om.jacoco_line_pct.toFixed(1)}% ln / ${om.jacoco_branch_pct.toFixed(1)}% br (${om.surefire_tests} tests)<br/>Lizard: ${om.lizard_nloc.toLocaleString()} NLOC · mean CCN ${om.lizard_mean_ccn}</span>`);
       });
       rowG.addEventListener("mousemove", moveTip);
@@ -1312,7 +1312,7 @@ INDEX_HTML = """<!DOCTYPE html>
     svg.appendChild(svgEl("circle", { cx: 12, cy: ly2 - 4, r: 3.8, fill: "#0f766e" }));
     svg.appendChild(svgEl("text", { x: 22, y: ly2, "font-size": 10.6, fill: "#363c45" }, "60/60 external rate files"));
     svg.appendChild(svgEl("circle", { cx: 170, cy: ly2 - 4, r: 3.8, fill: "#ffffff", stroke: "#c8372d", "stroke-width": 1.6 }));
-    svg.appendChild(svgEl("text", { x: 180, y: ly2, "font-size": 10.6, fill: "#363c45" }, "10/60 bundled resources override external files"));
+    svg.appendChild(svgEl("text", { x: 180, y: ly2, "font-size": 10.6, fill: "#363c45" }, "10/60 by default: prices from bundled rates"));
     svg.appendChild(svgEl("rect", { x: 456, y: ly2 - 8, width: 14, height: 8, fill: "#94a3b8" }));
     svg.appendChild(svgEl("text", { x: 475, y: ly2, "font-size": 10.6, fill: "#363c45" }, "JaCoCo Line %"));
     svg.appendChild(svgEl("rect", { x: 566, y: ly2 - 6, width: 14, height: 4, fill: "#14171c" }));
@@ -1849,7 +1849,7 @@ APPENDIX_HTML = """<!DOCTYPE html>
 
   <h2 id="blind">A2. Static Tools and Blind Three-Lab Audit (OPPS Passing Runs)</h2>
   <p>
-    All seven passing OPPS repositories were audited with <code>PMD 7.8.0 CPD</code>, <code>Lizard 1.26.1</code>, <code>JaCoCo 0.8.12</code>, and a +10% perturbed <code>OPPSAPCS</code> oracle test. We renamed the repositories to <code>Sub-A</code> through <code>Sub-G</code> (zero model or vendor terms leaked) and ran 21 isolated full-source reviews across Anthropic, OpenAI, and Google (<strong>Krippendorff's &alpha; = 0.9350</strong>; panel cost $12.92).
+    All seven passing OPPS repositories were audited with <code>PMD 7.8.0 CPD</code>, <code>Lizard 1.26.1</code>, <code>JaCoCo 0.8.12</code>, and a +10% perturbed <code>OPPSAPCS</code> oracle test. The test runs each build without command-line flags. In that run, agentic <code>Argon</code>, <code>Carbon</code>, <code>Sol</code>, and <code>Sonnet 5.5</code> price from rate data bundled in the JAR, not the external <code>cobol/</code> files, and score 10/60. Agentic <code>Argon</code>, <code>Carbon</code>, and <code>Sol</code> read the updated files when given the <code>--rates-dir</code> switch. <code>Sonnet 5.5</code> parses that switch and discards it. We renamed the repositories to <code>Sub-A</code> through <code>Sub-G</code> (zero model or vendor terms leaked) and ran 21 isolated full-source reviews across Anthropic, OpenAI, and Google (<strong>Krippendorff's &alpha; = 0.9350</strong>; panel cost $12.92).
   </p>
 
   <div class="table-scroll">
@@ -1910,7 +1910,7 @@ APPENDIX_HTML = """<!DOCTYPE html>
         <tr><td><strong>Wall-clock time limit</strong></td><td>Stage 2 (Google) used a 2700s (45m) limit, which stopped Carbon right after it deleted its test file. Stage 3 (Anthropic, OpenAI) used 3600s (60m); longest run was 33m 23s.</td></tr>
         <tr><td><strong>Raw COBOL comment lines</strong></td><td>We passed raw CMS COBOL files without stripping the 72.4% <code>*</code> comment lines. This pushed Claude single-shot input to 977.6K tokens.</td></tr>
         <tr><td><strong>OpenAI &gt;272K cache-write rate</strong></td><td><code>ledger.py</code> switches base input/output rates above 272K tokens and keeps cache writes at base rate. This affects only Sol OPPS Single-Shot ($1.44 logged vs. ~$2.81 with 2x cache-write pricing).</td></tr>
-        <tr><td><strong>Public 2021 CMS Java JARs (contamination caveat)</strong></td><td>CMS began publishing Java reference source JARs on CMS.gov in Q1 2021, so domain familiarity with Medicare OPPS is a real caveat. Three forensic proofs confirm direct COBOL translation: (a) <code>Sol</code> (<code>port.py</code>) and <code>Sonnet 5.5</code> (<code>cobparse.py</code>) parsed <code>OPPSCAL.cob</code> into 1,024 paragraph methods; (b) all 7 passing builds emitted our custom <code>72 + 46&times;N</code> fixed-width output layout and COBOL <code>WORKING-STORAGE</code> structure; (c) 3 of 7 builds (<code>Neon</code>, <code>Opus 5.5</code>, single-shot <code>Argon</code>) parsed raw copybooks at runtime to pass 60/60 unseen +10% rate claims (50/60 claims changed).</td></tr>
+        <tr><td><strong>Public 2021 CMS Java JARs (contamination caveat)</strong></td><td>CMS began publishing Java reference source JARs on CMS.gov in Q1 2021, so domain familiarity with Medicare OPPS is a real caveat. Three forensic proofs confirm direct COBOL translation: (a) <code>Sol</code> (<code>port.py</code>) and <code>Sonnet 5.5</code> (<code>cobparse.py</code>) parsed <code>OPPSCAL.cob</code> into 1,024 paragraph methods; (b) all 7 passing builds emitted our custom <code>72 + 46&times;N</code> fixed-width output layout and COBOL <code>WORKING-STORAGE</code> structure; (c) 3 of 7 builds (<code>Neon</code>, <code>Opus 5.5</code>, single-shot <code>Argon</code>) read raw copybooks from disk at runtime by default to pass 60/60 unseen +10% rate claims (50/60 claims changed).</td></tr>
         <tr><td><strong>Unchained stages and standalone batch scope</strong></td><td>We evaluated Stage 1 (<code>GPT-6.1 Sol</code>) and Stage 2 (<code>Gemini 4 Neon</code>) separately against compiled GnuCOBOL rather than in one automated chain. This study covered standalone batch COBOL programs (up to 41,918 lines), not multi-million-line estates wired across <code>CICS</code>, <code>JCL</code>, <code>DB2</code>, SQL stored procedures, and <code>.NET</code> services, and graded working Java plus unit tests rather than a standalone generated rulebook.</td></tr>
       </tbody>
     </table>
